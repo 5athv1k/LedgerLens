@@ -895,19 +895,12 @@
   </div>
 
   <!-- ======================================================== -->
-  <!-- FLOATING AI COPILOT CHATBOX (Google + Apple Siri Style) -->
+  <!-- FLOATING AI COPILOT CHATBOX (Always Open & Floating)       -->
   <!-- ======================================================== -->
-  <!-- Floating Pill Trigger Button -->
-  <button id="chat-toggle-btn" class="fixed bottom-6 right-6 z-40 btn-action-primary shadow-xl px-5 py-3 text-xs flex items-center space-x-2 bg-gradient-to-r from-[#0B57D0] via-[#1A73E8] to-[#188038] hover:scale-105 transition-all">
-    <i data-lucide="sparkles" class="w-4 h-4 text-[#FBBC05] animate-pulse"></i>
-    <span class="font-bold">Ask LedgerLens AI</span>
-  </button>
-
-  <!-- Sliding Apple Frosted-Glass Chat Window -->
-  <div id="chat-drawer" class="fixed bottom-20 right-6 z-50 w-96 max-w-[calc(100vw-32px)] h-[560px] glass-card rounded-[28px] shadow-2xl flex flex-col overflow-hidden hidden border border-[#E5E5EA] bg-white/95">
+  <div id="chat-drawer" class="fixed bottom-6 right-6 z-40 w-96 max-w-[calc(100vw-32px)] h-[540px] glass-card rounded-[26px] shadow-2xl flex flex-col overflow-hidden border border-[#D2D2D7]/80 bg-white/95 transition-all duration-300">
     
-    <!-- Chat Header -->
-    <div class="p-4 bg-white/90 border-b border-[#E5E5EA] flex items-center justify-between">
+    <!-- Chat Header with Minimize / Expand -->
+    <div class="p-3.5 bg-white/95 border-b border-[#E5E5EA] flex items-center justify-between cursor-pointer select-none" id="chat-header-bar">
       <div class="flex items-center space-x-2.5">
         <div class="w-8 h-8 rounded-full bg-[#D3E3FD] flex items-center justify-center text-[#0842A0] shadow-sm">
           <i data-lucide="bot" class="w-4 h-4"></i>
@@ -917,50 +910,55 @@
             <h3 class="text-xs font-bold text-[#1D1D1F]">LedgerLens Copilot</h3>
             <span class="w-2 h-2 rounded-full bg-[#34A853] animate-pulse"></span>
           </div>
-          <p class="text-[10px] text-[#86868B]">Trained on project architecture & hackathon specs</p>
+          <p class="text-[10px] text-[#86868B]">Project Intelligence & Hackathon Guide</p>
         </div>
       </div>
 
-      <button id="btn-close-chat" class="w-7 h-7 rounded-full bg-[#F5F5F7] hover:bg-[#E5E5EA] text-[#86868B] hover:text-[#1D1D1F] flex items-center justify-center transition">
-        <i data-lucide="x" class="w-3.5 h-3.5"></i>
-      </button>
-    </div>
-
-    <!-- Suggested Question Chips -->
-    <div class="p-2.5 bg-[#F8F9FA] border-b border-[#E5E5EA] flex space-x-1.5 overflow-x-auto text-[11px] whitespace-nowrap">
-      <button class="chat-suggest-chip px-2.5 py-1 rounded-full bg-white border border-[#E5E5EA] hover:border-[#0B57D0] hover:text-[#0B57D0] transition font-medium text-[#515154]">
-        Who is this for?
-      </button>
-      <button class="chat-suggest-chip px-2.5 py-1 rounded-full bg-white border border-[#E5E5EA] hover:border-[#0B57D0] hover:text-[#0B57D0] transition font-medium text-[#515154]">
-        What problem does it solve?
-      </button>
-      <button class="chat-suggest-chip px-2.5 py-1 rounded-full bg-white border border-[#E5E5EA] hover:border-[#0B57D0] hover:text-[#0B57D0] transition font-medium text-[#515154]">
-        Why Python verification?
-      </button>
-      <button class="chat-suggest-chip px-2.5 py-1 rounded-full bg-white border border-[#E5E5EA] hover:border-[#0B57D0] hover:text-[#0B57D0] transition font-medium text-[#515154]">
-        How to demo in 3 min?
-      </button>
-    </div>
-
-    <!-- Chat Message History -->
-    <div id="chat-messages-container" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs">
-      <div class="flex items-start space-x-2">
-        <div class="w-6 h-6 rounded-full bg-[#D3E3FD] flex items-center justify-center text-[#0842A0] text-[10px] shrink-0 font-bold">AI</div>
-        <div class="bg-[#F8F9FA] border border-[#E5E5EA] p-3 rounded-[18px] rounded-tl-sm text-[#1D1D1F] max-w-[85%] leading-relaxed shadow-sm">
-          👋 <strong>Hello! I am LedgerLens Copilot.</strong><br><br>
-          I can explain anything about this project: who it's for, the 4-step architecture, why we use a deterministic Python verification engine, or how to run the live judge demo. Ask me a question or tap a chip above!
-        </div>
-      </div>
-    </div>
-
-    <!-- Chat Input Form -->
-    <div class="p-3 bg-white border-t border-[#E5E5EA]">
-      <form id="chat-form" class="flex items-center space-x-2">
-        <input type="text" id="chat-user-input" placeholder="Ask about LedgerLens architecture..." class="flex-1 bg-[#F5F5F7] border border-[#E5E5EA] rounded-full px-4 py-2 text-xs text-[#1D1D1F] focus:border-[#0B57D0] focus:outline-none focus:bg-white transition">
-        <button type="submit" id="btn-send-chat" class="w-8 h-8 rounded-full bg-[#0B57D0] hover:bg-[#1967D2] text-white flex items-center justify-center transition shrink-0 shadow-sm">
-          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+      <div class="flex items-center space-x-1">
+        <button id="btn-minimize-chat" class="w-7 h-7 rounded-full bg-[#F5F5F7] hover:bg-[#E5E5EA] text-[#515154] hover:text-[#1D1D1F] flex items-center justify-center transition" title="Minimize / Expand">
+          <i id="chat-min-icon" data-lucide="minus" class="w-3.5 h-3.5"></i>
         </button>
-      </form>
+      </div>
+    </div>
+
+    <!-- Chat Body (Collapsible container) -->
+    <div id="chat-body-collapsible" class="flex-1 flex flex-col overflow-hidden">
+      <!-- Suggested Question Chips -->
+      <div class="p-2.5 bg-[#F8F9FA] border-b border-[#E5E5EA] flex space-x-1.5 overflow-x-auto text-[11px] whitespace-nowrap">
+        <button class="chat-suggest-chip px-2.5 py-1 rounded-full bg-white border border-[#E5E5EA] hover:border-[#0B57D0] hover:text-[#0B57D0] transition font-medium text-[#515154]">
+          Who is this for?
+        </button>
+        <button class="chat-suggest-chip px-2.5 py-1 rounded-full bg-white border border-[#E5E5EA] hover:border-[#0B57D0] hover:text-[#0B57D0] transition font-medium text-[#515154]">
+          What problem does it solve?
+        </button>
+        <button class="chat-suggest-chip px-2.5 py-1 rounded-full bg-white border border-[#E5E5EA] hover:border-[#0B57D0] hover:text-[#0B57D0] transition font-medium text-[#515154]">
+          Why Python verification?
+        </button>
+        <button class="chat-suggest-chip px-2.5 py-1 rounded-full bg-white border border-[#E5E5EA] hover:border-[#0B57D0] hover:text-[#0B57D0] transition font-medium text-[#515154]">
+          How to demo in 3 min?
+        </button>
+      </div>
+
+      <!-- Chat Message History -->
+      <div id="chat-messages-container" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs">
+        <div class="flex items-start space-x-2">
+          <div class="w-6 h-6 rounded-full bg-[#D3E3FD] flex items-center justify-center text-[#0842A0] text-[10px] shrink-0 font-bold">AI</div>
+          <div class="bg-[#F8F9FA] border border-[#E5E5EA] p-3 rounded-[18px] rounded-tl-sm text-[#1D1D1F] max-w-[85%] leading-relaxed shadow-sm">
+            👋 <strong>Hello! I am LedgerLens Copilot.</strong><br><br>
+            I'm here live on the page to explain who this project is for, how the Gemini 3.8 multimodal pipeline works with our deterministic Python verifier, and how to test it. Ask me any question or tap a suggestion above!
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Input Form -->
+      <div class="p-3 bg-white border-t border-[#E5E5EA]">
+        <form id="chat-form" class="flex items-center space-x-2">
+          <input type="text" id="chat-user-input" placeholder="Ask about LedgerLens architecture..." class="flex-1 bg-[#F5F5F7] border border-[#E5E5EA] rounded-full px-4 py-2 text-xs text-[#1D1D1F] focus:border-[#0B57D0] focus:outline-none focus:bg-white transition">
+          <button type="submit" id="btn-send-chat" class="w-8 h-8 rounded-full bg-[#0B57D0] hover:bg-[#1967D2] text-white flex items-center justify-center transition shrink-0 shadow-sm">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          </button>
+        </form>
+      </div>
     </div>
 
   </div>

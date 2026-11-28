@@ -899,29 +899,60 @@ function initProjectGuideAndChat() {
     });
   }
 
-  // AI Copilot Chatbox controls
-  const chatToggleBtn = document.getElementById('chat-toggle-btn');
+  // AI Copilot Chatbox controls (Floating & Always Open by default)
   const chatDrawer = document.getElementById('chat-drawer');
-  const btnCloseChat = document.getElementById('btn-close-chat');
+  const chatHeaderBar = document.getElementById('chat-header-bar');
+  const btnMinimizeChat = document.getElementById('btn-minimize-chat');
+  const chatMinIcon = document.getElementById('chat-min-icon');
+  const chatBodyCollapsible = document.getElementById('chat-body-collapsible');
   const chatForm = document.getElementById('chat-form');
   const chatInput = document.getElementById('chat-user-input');
   const chatContainer = document.getElementById('chat-messages-container');
   const suggestChips = document.querySelectorAll('.chat-suggest-chip');
   let chatHistory = [];
+  let isChatMinimized = false;
 
-  if (chatToggleBtn && chatDrawer) {
-    chatToggleBtn.addEventListener('click', () => {
-      chatDrawer.classList.toggle('hidden');
-      if (!chatDrawer.classList.contains('hidden')) {
-        chatInput.focus();
-        lucide.createIcons();
+  function toggleChatMinimize(e) {
+    if (e && e.target && (e.target.closest('input') || e.target.closest('form'))) {
+      return;
+    }
+    isChatMinimized = !isChatMinimized;
+    if (isChatMinimized) {
+      if (chatBodyCollapsible) chatBodyCollapsible.classList.add('hidden');
+      if (chatDrawer) {
+        chatDrawer.classList.remove('h-[540px]');
+        chatDrawer.classList.add('h-auto');
       }
+      if (chatMinIcon) {
+        chatMinIcon.setAttribute('data-lucide', 'maximize-2');
+      }
+    } else {
+      if (chatBodyCollapsible) chatBodyCollapsible.classList.remove('hidden');
+      if (chatDrawer) {
+        chatDrawer.classList.remove('h-auto');
+        chatDrawer.classList.add('h-[540px]');
+      }
+      if (chatMinIcon) {
+        chatMinIcon.setAttribute('data-lucide', 'minus');
+      }
+      if (chatInput) chatInput.focus();
+    }
+    lucide.createIcons();
+  }
+
+  if (btnMinimizeChat) {
+    btnMinimizeChat.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleChatMinimize();
     });
   }
 
-  if (btnCloseChat && chatDrawer) {
-    btnCloseChat.addEventListener('click', () => {
-      chatDrawer.classList.add('hidden');
+  if (chatHeaderBar) {
+    chatHeaderBar.addEventListener('click', (e) => {
+      // If clicking directly on header, minimize/expand
+      if (!e.target.closest('#btn-minimize-chat')) {
+        toggleChatMinimize();
+      }
     });
   }
 

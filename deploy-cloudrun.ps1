@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
   Deploy LedgerLens to Google Cloud Run on Windows PowerShell
 #>
