@@ -1,4 +1,4 @@
-// LedgerLens Frontend Client Application
+// LedgerLens Frontend Client Application — Google Store Design System Edition
 let currentScanData = null;
 let currentAgingChart = null;
 let currentSelectedLanguage = 'English';
@@ -14,21 +14,18 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================
-// TABS NAVIGATION
+// TABS NAVIGATION (Google Store Pill Bar)
 // ==========================================
 function initTabs() {
-  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabButtons = document.querySelectorAll('.nav-pill');
   const tabContents = document.querySelectorAll('.tab-content');
 
   tabButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-tab');
 
-      tabButtons.forEach(b => b.classList.remove('active', 'border-emerald-400', 'text-emerald-300'));
-      tabButtons.forEach(b => b.classList.add('border-transparent', 'text-slate-400'));
-
-      btn.classList.add('active', 'border-emerald-400', 'text-emerald-300');
-      btn.classList.remove('border-transparent', 'text-slate-400');
+      tabButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
 
       tabContents.forEach(c => c.classList.add('hidden'));
       const activeContent = document.getElementById(targetId);
@@ -63,16 +60,16 @@ function initScanControls() {
 
   dropZone.addEventListener('dragover', (e) => {
     e.preventDefault();
-    dropZone.classList.add('border-indigo-500', 'bg-indigo-950/20');
+    dropZone.classList.add('border-[#0B57D0]', 'bg-[#E8F0FE]');
   });
 
   dropZone.addEventListener('dragleave', () => {
-    dropZone.classList.remove('border-indigo-500', 'bg-indigo-950/20');
+    dropZone.classList.remove('border-[#0B57D0]', 'bg-[#E8F0FE]');
   });
 
   dropZone.addEventListener('drop', (e) => {
     e.preventDefault();
-    dropZone.classList.remove('border-indigo-500', 'bg-indigo-950/20');
+    dropZone.classList.remove('border-[#0B57D0]', 'bg-[#E8F0FE]');
     if (e.dataTransfer.files.length > 0) {
       handleFileSelected(e.dataTransfer.files[0]);
     }
@@ -142,16 +139,16 @@ async function runExtraction(file, sampleId) {
   const processBtn = document.getElementById('btn-process-scan');
 
   laser.classList.remove('hidden');
-  statusPill.textContent = 'Gemini 3.8 Reasoning & Multimodal Parsing...';
-  statusPill.className = 'text-xs px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 animate-pulse';
+  statusPill.textContent = 'Gemini 3.8 Multimodal Reasoning...';
+  statusPill.className = 'text-xs px-3 py-1 rounded-full bg-[#E8F0FE] text-[#0842A0] font-semibold border border-[#D3E3FD] animate-pulse';
   processBtn.disabled = true;
 
   streamContainer.innerHTML = `
-    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-xs space-y-2 animate-pulse">
-      <div class="h-4 bg-slate-800 rounded w-3/4"></div>
-      <div class="h-3 bg-slate-800 rounded w-1/2"></div>
-      <div class="h-3 bg-slate-800 rounded w-5/6"></div>
-      <p class="text-[11px] text-indigo-400 mt-2 font-mono">Multilingual OCR + Bounding Box extraction in progress...</p>
+    <div class="p-5 rounded-[20px] bg-[#FFFFFF] border border-[#DADCE0] text-xs space-y-2 animate-pulse">
+      <div class="h-4 bg-[#E8EAED] rounded-full w-3/4"></div>
+      <div class="h-3 bg-[#E8EAED] rounded-full w-1/2"></div>
+      <div class="h-3 bg-[#E8EAED] rounded-full w-5/6"></div>
+      <p class="text-[12px] text-[#0B57D0] mt-2 font-medium">Multilingual OCR + Bounding Box extraction in progress...</p>
     </div>
   `;
 
@@ -178,7 +175,7 @@ async function runExtraction(file, sampleId) {
 
     laser.classList.add('hidden');
     statusPill.textContent = `Completed (${data.extraction.entries.length} entries)`;
-    statusPill.className = 'text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+    statusPill.className = 'text-xs px-3 py-1 rounded-full bg-[#E6F4EA] text-[#188038] font-bold border border-[#34A853]/30';
 
     renderExtractionStream(data);
     loadAuditRoom(data);
@@ -199,9 +196,9 @@ async function runExtraction(file, sampleId) {
   } catch (err) {
     laser.classList.add('hidden');
     statusPill.textContent = 'Extraction Error';
-    statusPill.className = 'text-xs px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40';
+    statusPill.className = 'text-xs px-3 py-1 rounded-full bg-[#FCE8E6] text-[#D93025] font-bold border border-[#D93025]/30';
     streamContainer.innerHTML = `
-      <div class="p-4 rounded-xl bg-rose-950/40 border border-rose-800/60 text-xs text-rose-300">
+      <div class="p-4 rounded-[16px] bg-[#FCE8E6] border border-[#D93025]/40 text-xs text-[#D93025]">
         <strong>Extraction Error:</strong> ${err.message}
       </div>
     `;
@@ -222,25 +219,25 @@ function renderExtractionStream(data) {
   data.extraction.entries.forEach(entry => {
     const isDebit = entry.transaction_type === 'DEBIT';
     const card = document.createElement('div');
-    card.className = 'p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs hover:border-slate-700 transition space-y-1';
+    card.className = 'p-3.5 rounded-[16px] bg-[#FFFFFF] border border-[#DADCE0] text-xs hover:border-[#0B57D0] transition space-y-1 shadow-sm';
 
     const confPct = Math.round((entry.confidence || 0.95) * 100);
-    const confColor = confPct >= 85 ? 'text-emerald-400 bg-emerald-500/10' : (confPct >= 70 ? 'text-amber-400 bg-amber-500/10' : 'text-rose-400 bg-rose-500/10');
+    const confClass = confPct >= 85 ? 'text-[#188038] bg-[#E6F4EA]' : (confPct >= 70 ? 'text-[#B06000] bg-[#FEF7E0]' : 'text-[#D93025] bg-[#FCE8E6]');
 
     card.innerHTML = `
       <div class="flex items-center justify-between">
-        <span class="font-bold text-slate-200">#${entry.row_number} &bull; ${entry.customer_name}</span>
-        <span class="font-mono font-bold ${isDebit ? 'text-rose-400' : 'text-emerald-400'}">
+        <span class="font-bold text-[#191C1D]">#${entry.row_number} &bull; ${entry.customer_name}</span>
+        <span class="font-bold font-mono ${isDebit ? 'text-[#D93025]' : 'text-[#188038]'}">
           ${isDebit ? '₹' + entry.amount.toLocaleString() : '+ ₹' + entry.amount.toLocaleString()}
         </span>
       </div>
-      <div class="text-[11px] text-slate-400 flex items-center justify-between">
-        <span class="truncate max-w-[180px]">${entry.description || 'Goods'}</span>
-        <span class="px-1.5 py-0.5 rounded text-[10px] ${confColor} font-mono">${confPct}% OCR</span>
+      <div class="text-[12px] text-[#5F6368] flex items-center justify-between">
+        <span class="truncate max-w-[200px]">${entry.description || 'Goods'}</span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${confClass}">${confPct}% OCR</span>
       </div>
-      ${entry.customer_name_original ? `<div class="text-[10px] text-slate-500 font-sans">Original: ${entry.customer_name_original}</div>` : ''}
+      ${entry.customer_name_original ? `<div class="text-[11px] text-[#5F6368] font-sans">Original: ${entry.customer_name_original}</div>` : ''}
       ${entry.uncertain_flags && entry.uncertain_flags.length ? `
-        <div class="text-[10px] text-amber-400/90 bg-amber-500/10 p-1.5 rounded border border-amber-500/20">
+        <div class="text-[11px] text-[#B06000] bg-[#FEF7E0] p-2 rounded-lg border border-[#F9AB00]/30">
           ⚠️ ${entry.uncertain_flags.join(', ')}
         </div>
       ` : ''}
@@ -275,17 +272,17 @@ function loadAuditRoom(data) {
   document.getElementById('val-calc-debit').textContent = `₹${verif.calculated_total_debit.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
   document.getElementById('val-stated-debit').textContent = extraction.stated_total_debit ? `Stated: ₹${extraction.stated_total_debit.toLocaleString('en-IN', {minimumFractionDigits: 2})}` : 'Stated: N/A';
   document.getElementById('delta-debit').textContent = verif.discrepancy_debit > 0 ? `⚠️ Mismatch: ₹${verif.discrepancy_debit.toFixed(2)}` : '✅ Debits match';
-  document.getElementById('delta-debit').className = verif.discrepancy_debit > 0 ? 'text-[10px] text-rose-400 font-bold' : 'text-[10px] text-emerald-400';
+  document.getElementById('delta-debit').className = verif.discrepancy_debit > 0 ? 'text-[11px] text-[#D93025] font-bold' : 'text-[11px] text-[#188038] font-bold';
 
   document.getElementById('val-calc-credit').textContent = `₹${verif.calculated_total_credit.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
   document.getElementById('val-stated-credit').textContent = extraction.stated_total_credit ? `Stated: ₹${extraction.stated_total_credit.toLocaleString('en-IN', {minimumFractionDigits: 2})}` : 'Stated: N/A';
   document.getElementById('delta-credit').textContent = verif.discrepancy_credit > 0 ? `⚠️ Mismatch: ₹${verif.discrepancy_credit.toFixed(2)}` : '✅ Credits match';
-  document.getElementById('delta-credit').className = verif.discrepancy_credit > 0 ? 'text-[10px] text-rose-400 font-bold' : 'text-[10px] text-emerald-400';
+  document.getElementById('delta-credit').className = verif.discrepancy_credit > 0 ? 'text-[11px] text-[#D93025] font-bold' : 'text-[11px] text-[#188038] font-bold';
 
   document.getElementById('val-calc-balance').textContent = `₹${verif.calculated_net_balance.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
   document.getElementById('val-stated-balance').textContent = extraction.stated_closing_balance ? `Stated: ₹${extraction.stated_closing_balance.toLocaleString('en-IN', {minimumFractionDigits: 2})}` : 'Stated: N/A';
   document.getElementById('delta-balance').textContent = verif.discrepancy_balance > 0 ? `⚠️ Mismatch: ₹${verif.discrepancy_balance.toFixed(2)}` : '✅ Net balance verified';
-  document.getElementById('delta-balance').className = verif.discrepancy_balance > 0 ? 'text-[10px] text-rose-400 font-bold' : 'text-[10px] text-emerald-400';
+  document.getElementById('delta-balance').className = verif.discrepancy_balance > 0 ? 'text-[11px] text-[#D93025] font-bold' : 'text-[11px] text-[#188038] font-bold';
 
   const avgConf = Math.round((verif.confidence_average || 0.95) * 100);
   document.getElementById('val-avg-confidence').textContent = `${avgConf}%`;
@@ -297,28 +294,28 @@ function loadAuditRoom(data) {
 
   if (verif.issues.length === 0) {
     issuesContainer.innerHTML = `
-      <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-800/40 text-xs text-emerald-300 flex items-center justify-between">
+      <div class="p-4 rounded-[20px] bg-[#E6F4EA] border border-[#34A853]/30 text-xs text-[#137333] flex items-center justify-between">
         <span class="flex items-center">
-          <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 text-emerald-400"></i>
+          <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 text-[#188038]"></i>
           <strong>Zero Arithmetic Inconsistencies:</strong> Python engine confirmed page totals match calculated sums.
         </span>
-        <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200">Verified</span>
+        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFFFFF] text-[#188038]">Verified</span>
       </div>
     `;
   } else {
     verif.issues.forEach(iss => {
       const isCrit = iss.severity === 'CRITICAL';
       const box = document.createElement('div');
-      box.className = `p-3 rounded-xl text-xs flex items-start justify-between ${isCrit ? 'bg-rose-950/40 border border-rose-800/60 text-rose-200' : 'bg-amber-950/30 border border-amber-800/40 text-amber-200'}`;
+      box.className = `p-4 rounded-[20px] text-xs flex items-start justify-between ${isCrit ? 'bg-[#FCE8E6] border border-[#D93025]/40 text-[#C5221F]' : 'bg-[#FEF7E0] border border-[#F9AB00]/40 text-[#B06000]'}`;
       box.innerHTML = `
-        <div class="flex items-start space-x-2">
-          <i data-lucide="${isCrit ? 'alert-octagon' : 'alert-triangle'}" class="w-4 h-4 shrink-0 mt-0.5 ${isCrit ? 'text-rose-400' : 'text-amber-400'}"></i>
+        <div class="flex items-start space-x-2.5">
+          <i data-lucide="${isCrit ? 'alert-octagon' : 'alert-triangle'}" class="w-4 h-4 shrink-0 mt-0.5 ${isCrit ? 'text-[#D93025]' : 'text-[#B06000]'}"></i>
           <div>
-            <div class="font-semibold">${iss.message}</div>
-            ${iss.suggested_fix ? `<div class="text-[11px] text-slate-400 mt-0.5">Tip: ${iss.suggested_fix}</div>` : ''}
+            <div class="font-bold">${iss.message}</div>
+            ${iss.suggested_fix ? `<div class="text-[12px] text-[#5F6368] mt-0.5">Tip: ${iss.suggested_fix}</div>` : ''}
           </div>
         </div>
-        <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded ${isCrit ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-300'}">
+        <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full ${isCrit ? 'bg-[#D93025] text-white' : 'bg-[#F9AB00] text-white'}">
           ${iss.severity}
         </span>
       `;
@@ -332,39 +329,39 @@ function loadAuditRoom(data) {
 
   extraction.entries.forEach((entry, idx) => {
     const tr = document.createElement('tr');
-    tr.className = 'hover:bg-slate-800/40 transition group';
+    tr.className = 'hover:bg-[#F8F9FA] transition group';
     tr.dataset.index = idx;
 
     const isDebit = entry.transaction_type === 'DEBIT';
     const confPct = Math.round((entry.confidence || 0.95) * 100);
 
     tr.innerHTML = `
-      <td class="py-3 px-3 text-slate-500 font-mono">${entry.row_number}</td>
-      <td class="py-3 px-3 font-sans text-slate-300" contenteditable="true" data-field="date">${entry.date}</td>
+      <td class="py-3 px-3 text-[#5F6368] font-mono">${entry.row_number}</td>
+      <td class="py-3 px-3 font-sans text-[#191C1D]" contenteditable="true" data-field="date">${entry.date}</td>
       <td class="py-3 px-3">
-        <div class="font-sans font-semibold text-white" contenteditable="true" data-field="customer_name">${entry.customer_name}</div>
-        ${entry.customer_name_original ? `<div class="text-[10px] text-slate-500 font-sans" contenteditable="true" data-field="customer_name_original">${entry.customer_name_original}</div>` : ''}
+        <div class="font-sans font-bold text-[#191C1D]" contenteditable="true" data-field="customer_name">${entry.customer_name}</div>
+        ${entry.customer_name_original ? `<div class="text-[11px] text-[#5F6368] font-sans" contenteditable="true" data-field="customer_name_original">${entry.customer_name_original}</div>` : ''}
       </td>
-      <td class="py-3 px-3 font-sans text-slate-300" contenteditable="true" data-field="description">${entry.description || ''}</td>
+      <td class="py-3 px-3 font-sans text-[#444746]" contenteditable="true" data-field="description">${entry.description || ''}</td>
       <td class="py-3 px-3">
-        <select class="bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-[11px] font-sans ${isDebit ? 'text-rose-400' : 'text-emerald-400'}" data-field="transaction_type">
+        <select class="bg-[#FFFFFF] border border-[#DADCE0] rounded-full px-2 py-1 text-[11px] font-sans font-bold ${isDebit ? 'text-[#D93025]' : 'text-[#188038]'}" data-field="transaction_type">
           <option value="DEBIT" ${isDebit ? 'selected' : ''}>DEBIT (Udhaar)</option>
           <option value="CREDIT" ${!isDebit ? 'selected' : ''}>CREDIT (Jama)</option>
         </select>
       </td>
-      <td class="py-3 px-3 text-right font-mono font-bold ${isDebit ? 'text-rose-400' : 'text-emerald-400'}" contenteditable="true" data-field="amount">
+      <td class="py-3 px-3 text-right font-mono font-bold ${isDebit ? 'text-[#D93025]' : 'text-[#188038]'}" contenteditable="true" data-field="amount">
         ${entry.amount}
       </td>
-      <td class="py-3 px-3 text-right font-mono text-slate-400" contenteditable="true" data-field="stated_running_balance">
+      <td class="py-3 px-3 text-right font-mono text-[#5F6368]" contenteditable="true" data-field="stated_running_balance">
         ${entry.stated_running_balance !== null && entry.stated_running_balance !== undefined ? entry.stated_running_balance : '-'}
       </td>
       <td class="py-3 px-3 text-center">
-        <span class="px-2 py-0.5 rounded text-[10px] font-mono ${confPct >= 85 ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400'}">
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${confPct >= 85 ? 'bg-[#E6F4EA] text-[#188038]' : 'bg-[#FEF7E0] text-[#B06000]'}">
           ${confPct}%
         </span>
       </td>
       <td class="py-3 px-3 text-center">
-        <button class="btn-check-row text-slate-500 hover:text-emerald-400 transition" title="Mark line reviewed">
+        <button class="btn-check-row text-[#BDC1C6] hover:text-[#188038] transition" title="Mark line reviewed">
           <i data-lucide="check" class="w-4 h-4"></i>
         </button>
       </td>
@@ -404,8 +401,8 @@ function attachTableInlineEditListeners() {
     const checkBtn = tr.querySelector('.btn-check-row');
     if (checkBtn) {
       checkBtn.addEventListener('click', () => {
-        tr.classList.toggle('bg-emerald-950/20');
-        checkBtn.classList.toggle('text-emerald-400');
+        tr.classList.toggle('bg-[#E6F4EA]/50');
+        checkBtn.classList.toggle('text-[#188038]');
         showToast(`Row #${currentScanData.extraction.entries[idx].row_number} verified by merchant`);
       });
     }
@@ -436,14 +433,14 @@ function recalculateFromTable() {
   if (statedDebit) {
     const dDiff = Math.abs(statedDebit - totalDebit);
     document.getElementById('delta-debit').textContent = dDiff > 1 ? `⚠️ Mismatch: ₹${dDiff.toFixed(2)}` : '✅ Debits match';
-    document.getElementById('delta-debit').className = dDiff > 1 ? 'text-[10px] text-rose-400 font-bold' : 'text-[10px] text-emerald-400';
+    document.getElementById('delta-debit').className = dDiff > 1 ? 'text-[11px] text-[#D93025] font-bold' : 'text-[11px] text-[#188038] font-bold';
   }
 }
 
 async function commitAuditToDatabase() {
   const commitBtn = document.getElementById('btn-commit-khata');
   commitBtn.disabled = true;
-  commitBtn.innerHTML = '<span class="animate-spin mr-2">&bull;</span> Committing...';
+  commitBtn.innerHTML = 'Committing...';
 
   try {
     const res = await fetch('/api/commit', {
@@ -466,7 +463,7 @@ async function commitAuditToDatabase() {
     showToast(err.message, 'error');
   } finally {
     commitBtn.disabled = false;
-    commitBtn.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4 mr-1.5"></i><span>Approve & Commit to Khata</span>';
+    commitBtn.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Approve & Commit to Khata</span>';
     lucide.createIcons();
   }
 }
@@ -515,6 +512,7 @@ function renderAgingChart(agingBuckets) {
   const labels = Object.keys(agingBuckets || {});
   const values = Object.values(agingBuckets || {});
 
+  // Google Store Color Palette: Google Blue, Green, Yellow, Red
   currentAgingChart = new Chart(ctx, {
     type: 'bar',
     data: {
@@ -523,19 +521,13 @@ function renderAgingChart(agingBuckets) {
         label: 'Outstanding Udhaar (₹)',
         data: values,
         backgroundColor: [
-          'rgba(52, 211, 153, 0.7)',
-          'rgba(99, 102, 241, 0.7)',
-          'rgba(251, 191, 36, 0.7)',
-          'rgba(244, 63, 94, 0.7)'
+          '#34A853', // Google Green (0-14d)
+          '#4285F4', // Google Blue (15-30d)
+          '#FBBC05', // Google Yellow (31-60d)
+          '#EA4335'  // Google Red (60+d)
         ],
-        borderColor: [
-          '#34d399',
-          '#6366f1',
-          '#fbbf24',
-          '#f43f5e'
-        ],
-        borderWidth: 1.5,
-        borderRadius: 8
+        borderRadius: 12,
+        borderWidth: 0
       }]
     },
     options: {
@@ -546,12 +538,12 @@ function renderAgingChart(agingBuckets) {
       },
       scales: {
         y: {
-          grid: { color: 'rgba(255, 255, 255, 0.05)' },
-          ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono' } }
+          grid: { color: 'rgba(0, 0, 0, 0.05)' },
+          ticks: { color: '#5F6368', font: { family: 'Google Sans Text' } }
         },
         x: {
           grid: { display: false },
-          ticks: { color: '#94a3b8' }
+          ticks: { color: '#5F6368', font: { family: 'Google Sans Text' } }
         }
       }
     }
@@ -563,33 +555,31 @@ function renderCustomersTable(customers) {
   tbody.innerHTML = '';
 
   if (!customers || customers.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="9" class="text-center py-6 text-slate-500">No customer records in database yet.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="9" class="text-center py-6 text-[#5F6368]">No customer records in database yet.</td></tr>';
     return;
   }
 
   customers.forEach(cust => {
     const tr = document.createElement('tr');
-    tr.className = 'hover:bg-slate-800/40 transition font-mono text-xs';
+    tr.className = 'hover:bg-[#F8F9FA] transition text-xs';
 
     const riskBadge = cust.risk_level === 'HIGH' ?
-      '<span class="px-2 py-0.5 rounded text-[10px] bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold">HIGH</span>' :
+      '<span class="px-2.5 py-0.5 rounded-full text-[10px] bg-[#FCE8E6] text-[#D93025] font-bold">HIGH</span>' :
       (cust.risk_level === 'MEDIUM' ?
-        '<span class="px-2 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">MEDIUM</span>' :
-        '<span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">LOW</span>');
+        '<span class="px-2.5 py-0.5 rounded-full text-[10px] bg-[#FEF7E0] text-[#B06000] font-bold">MEDIUM</span>' :
+        '<span class="px-2.5 py-0.5 rounded-full text-[10px] bg-[#E6F4EA] text-[#188038] font-bold">LOW</span>');
 
     tr.innerHTML = `
-      <td class="py-3 px-3 font-sans font-semibold text-white">${cust.customer_name}</td>
-      <td class="py-3 px-3 text-slate-400 font-sans">${cust.phone_number || '-'}</td>
-      <td class="py-3 px-3 text-right text-rose-400">₹${cust.total_debit.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
-      <td class="py-3 px-3 text-right text-emerald-400">₹${cust.total_credit.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
-      <td class="py-3 px-3 text-right font-bold text-white">₹${cust.net_due.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
-      <td class="py-3 px-3 text-center text-slate-400">${cust.days_overdue} d</td>
-      <td class="py-3 px-3 text-center">
-        <span class="text-xs font-bold text-slate-200">${cust.risk_score}/100</span>
-      </td>
+      <td class="py-3 px-3 font-sans font-bold text-[#191C1D]">${cust.customer_name}</td>
+      <td class="py-3 px-3 text-[#5F6368] font-sans">${cust.phone_number || '-'}</td>
+      <td class="py-3 px-3 text-right font-mono text-[#D93025]">₹${cust.total_debit.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+      <td class="py-3 px-3 text-right font-mono text-[#188038]">₹${cust.total_credit.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+      <td class="py-3 px-3 text-right font-mono font-bold text-[#191C1D]">₹${cust.net_due.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+      <td class="py-3 px-3 text-center text-[#5F6368] font-mono">${cust.days_overdue} d</td>
+      <td class="py-3 px-3 text-center font-bold text-[#191C1D]">${cust.risk_score}/100</td>
       <td class="py-3 px-3 text-center">${riskBadge}</td>
       <td class="py-3 px-3 text-center">
-        <button class="btn-prep-reminder bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 px-2 py-1 rounded text-[10px] font-sans transition" data-customer="${cust.customer_name}">
+        <button class="btn-prep-reminder btn-google-outlined text-[11px] py-1 px-3" data-customer="${cust.customer_name}">
           Draft &rarr;
         </button>
       </td>
@@ -628,11 +618,13 @@ function initReminderControls() {
 
   langBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      langBtns.forEach(b => b.classList.remove('active', 'border-indigo-500', 'bg-indigo-600/20', 'text-indigo-300'));
-      langBtns.forEach(b => b.classList.add('border-slate-700', 'bg-slate-950', 'text-slate-400'));
+      langBtns.forEach(b => {
+        b.classList.remove('active', 'border-[#0B57D0]', 'bg-[#E8F0FE]', 'text-[#0842A0]');
+        b.classList.add('border-[#DADCE0]', 'bg-[#FFFFFF]', 'text-[#444746]');
+      });
 
-      btn.classList.add('active', 'border-indigo-500', 'bg-indigo-600/20', 'text-indigo-300');
-      btn.classList.remove('border-slate-700', 'bg-slate-950', 'text-slate-400');
+      btn.classList.add('active', 'border-[#0B57D0]', 'bg-[#E8F0FE]', 'text-[#0842A0]');
+      btn.classList.remove('border-[#DADCE0]', 'bg-[#FFFFFF]', 'text-[#444746]');
 
       currentSelectedLanguage = btn.dataset.lang;
       document.getElementById('draft-lang-pill').textContent = currentSelectedLanguage;
@@ -733,7 +725,11 @@ function showToast(message, type = 'success') {
   const icon = document.getElementById('toast-icon');
 
   msg.textContent = message;
-  toast.className = `fixed bottom-6 right-6 z-50 transform transition-all duration-300 pointer-events-none translate-y-0 opacity-100 ${type === 'error' ? 'text-rose-300' : 'text-emerald-300'}`;
+  icon.setAttribute('data-lucide', type === 'error' ? 'alert-circle' : 'check-circle');
+  icon.className = `w-4 h-4 mr-1 ${type === 'error' ? 'text-[#D93025]' : 'text-[#34A853]'}`;
+  lucide.createIcons();
+
+  toast.className = 'fixed bottom-6 right-6 z-50 transform transition-all duration-300 pointer-events-none translate-y-0 opacity-100';
 
   setTimeout(() => {
     toast.className = 'fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none';

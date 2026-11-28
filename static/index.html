@@ -3,11 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LedgerLens | Autonomous Multimodal Khata & Payment Risk Engine</title>
+  <title>LedgerLens — Credit Records & Payment Risk | Google Store Design System</title>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js CDN -->
@@ -16,199 +13,203 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+<body class="bg-[#F9F9F9] text-[#191C1D] min-h-screen font-sans antialiased selection:bg-[#D3E3FD] selection:text-[#0842A0]">
 
-  <!-- Top Announcement Bar -->
-  <div class="bg-gradient-to-r from-indigo-900/60 via-slate-900 to-emerald-950/60 border-b border-slate-800 text-xs py-2 px-4">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center space-x-2">
-        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span> GEMINI 3 & 4 SPRINT
-        </span>
-        <span class="text-slate-300">Finance &bull; Credit Records &bull; Payment Risk Intelligence</span>
+  <!-- Google Store Announcement Top Header -->
+  <div class="bg-[#FFFFFF] border-b border-[#DADCE0] text-xs py-2.5 px-6">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center space-x-2.5">
+        <div class="flex items-center space-x-1">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#4285F4]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#EA4335]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FBBC05]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#34A853]"></span>
+        </div>
+        <span class="font-medium text-[#444746]">Google Live Sprint &bull; Finance | Credit Records & Payment Risk</span>
       </div>
-      <div class="flex items-center space-x-4 text-slate-400">
-        <span class="flex items-center"><i data-lucide="shield-check" class="w-3.5 h-3.5 mr-1 text-emerald-400"></i> Human-in-the-Loop Control</span>
-        <span class="flex items-center"><i data-lucide="calculator" class="w-3.5 h-3.5 mr-1 text-indigo-400"></i> Python Math Verifier</span>
-        <span class="flex items-center"><i data-lucide="cloud" class="w-3.5 h-3.5 mr-1 text-sky-400"></i> Cloud Run Ready</span>
+      <div class="flex items-center space-x-5 text-[#5F6368]">
+        <span class="flex items-center"><i data-lucide="shield-check" class="w-3.5 h-3.5 mr-1 text-[#188038]"></i> Human-in-the-Loop Verified</span>
+        <span class="flex items-center"><i data-lucide="calculator" class="w-3.5 h-3.5 mr-1 text-[#0B57D0]"></i> Python Arithmetic Engine</span>
+        <span class="flex items-center"><i data-lucide="cloud" class="w-3.5 h-3.5 mr-1 text-[#4285F4]"></i> Google Cloud Run</span>
       </div>
     </div>
   </div>
 
-  <!-- Main Navigation Header -->
-  <header class="border-b border-slate-800/80 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-          <i data-lucide="scan-line" class="w-5 h-5 text-white"></i>
+  <!-- Google Store Main Navigation Header -->
+  <header class="bg-[#FFFFFF] border-b border-[#DADCE0] sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 h-18 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3.5">
+        <div class="w-10 h-10 rounded-2xl bg-[#D3E3FD] flex items-center justify-center text-[#0842A0] shadow-sm">
+          <i data-lucide="scan-line" class="w-5 h-5"></i>
         </div>
         <div>
           <div class="flex items-center space-x-2">
-            <h1 class="text-lg font-bold tracking-tight text-white">Ledger<span class="text-emerald-400">Lens</span></h1>
-            <span class="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">v1.0 Pro</span>
+            <h1 class="text-xl font-bold tracking-tight text-[#191C1D] font-google-sans">Ledger<span class="text-[#0B57D0]">Lens</span></h1>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#E8F0FE] text-[#0842A0] border border-[#D3E3FD]">
+              Gemini 3.8 Flash
+            </span>
           </div>
-          <p class="text-xs text-slate-400">Handwritten Kirana Khata to Structured Verified Ledger</p>
+          <p class="text-xs text-[#5F6368]">Photographed handwritten credit ledger to verified digital khata</p>
         </div>
       </div>
 
-      <!-- Shop Selector & Actions -->
+      <!-- Actions & Store Chip -->
       <div class="flex items-center space-x-3">
-        <div class="hidden md:flex items-center bg-slate-800/80 border border-slate-700/80 rounded-lg px-3 py-1.5 text-xs text-slate-300">
-          <i data-lucide="store" class="w-4 h-4 mr-2 text-indigo-400"></i>
+        <div class="hidden md:flex items-center bg-[#F9F9F9] border border-[#DADCE0] rounded-full px-3.5 py-1.5 text-xs text-[#3C4043]">
+          <i data-lucide="store" class="w-3.5 h-3.5 mr-2 text-[#0B57D0]"></i>
           <span>Sri Manjunatha Provision Stores</span>
-          <span class="ml-2 px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-400 text-[10px]">Verified Khata</span>
         </div>
 
-        <button id="btn-export-csv" class="flex items-center space-x-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-3 py-2 rounded-lg border border-slate-700 transition">
-          <i data-lucide="download" class="w-3.5 h-3.5 text-slate-400"></i>
+        <button id="btn-export-csv" class="btn-google-outlined text-xs">
+          <i data-lucide="download" class="w-4 h-4"></i>
           <span>Export CSV</span>
         </button>
 
-        <button id="btn-header-scan" class="flex items-center space-x-1.5 bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow-sm transition">
-          <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+        <button id="btn-header-scan" class="btn-google-primary text-xs">
+          <i data-lucide="camera" class="w-4 h-4"></i>
           <span>Scan Ledger</span>
         </button>
       </div>
     </div>
 
-    <!-- Tab Bar -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800/60">
-      <nav class="flex space-x-6 text-sm font-medium">
-        <button data-tab="tab-scan" class="tab-btn active flex items-center py-3 border-b-2 border-emerald-400 text-emerald-300">
-          <i data-lucide="camera" class="w-4 h-4 mr-2"></i>
-          <span>1. Snap & Scan</span>
-        </button>
-        <button data-tab="tab-verify" class="tab-btn flex items-center py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200">
-          <i data-lucide="check-check" class="w-4 h-4 mr-2"></i>
-          <span>2. Verification Audit</span>
-          <span id="audit-badge" class="hidden ml-2 px-1.5 py-0.5 rounded-full text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/40">Review</span>
-        </button>
-        <button data-tab="tab-dashboard" class="tab-btn flex items-center py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200">
-          <i data-lucide="layout-dashboard" class="w-4 h-4 mr-2"></i>
-          <span>3. Khata & Dues Dashboard</span>
-        </button>
-        <button data-tab="tab-reminders" class="tab-btn flex items-center py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200">
-          <i data-lucide="message-square" class="w-4 h-4 mr-2"></i>
-          <span>4. Smart Reminders (HITL)</span>
-        </button>
-      </nav>
+    <!-- Google Store Navigation Pill Bar -->
+    <div class="max-w-7xl mx-auto px-6 py-2 flex space-x-2 overflow-x-auto">
+      <button data-tab="tab-scan" class="nav-pill active flex items-center">
+        <i data-lucide="camera" class="w-4 h-4 mr-2"></i>
+        <span>1. Snap & Scan</span>
+      </button>
+      <button data-tab="tab-verify" class="nav-pill flex items-center">
+        <i data-lucide="check-check" class="w-4 h-4 mr-2"></i>
+        <span>2. Verification Audit</span>
+        <span id="audit-badge" class="hidden ml-2 px-2 py-0.2 rounded-full text-[10px] bg-[#FEF7E0] text-[#B06000] border border-[#F9AB00]/40 font-bold">Review</span>
+      </button>
+      <button data-tab="tab-dashboard" class="nav-pill flex items-center">
+        <i data-lucide="layout-dashboard" class="w-4 h-4 mr-2"></i>
+        <span>3. Khata & Dues Dashboard</span>
+      </button>
+      <button data-tab="tab-reminders" class="nav-pill flex items-center">
+        <i data-lucide="message-square" class="w-4 h-4 mr-2"></i>
+        <span>4. Smart Reminders (HITL)</span>
+      </button>
     </div>
   </header>
 
-  <!-- Main App Container -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
 
     <!-- ========================================== -->
     <!-- TAB 1: SNAP & SCAN -->
     <!-- ========================================== -->
     <section id="tab-scan" class="tab-content block">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
         <!-- Left Column: Upload & Live Camera & Quick Presets -->
         <div class="lg:col-span-5 space-y-6">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
-            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-1 flex items-center">
-              <i data-lucide="image" class="w-4 h-4 mr-2 text-indigo-400"></i> Input Ledger Document
+          <div class="google-card">
+            <h2 class="text-base font-bold text-[#191C1D] mb-1 flex items-center font-google-sans">
+              <i data-lucide="image" class="w-4 h-4 mr-2 text-[#0B57D0]"></i> Input Ledger Document
             </h2>
-            <p class="text-xs text-slate-500 mb-4">Photograph physical bahi-khata in Kannada, Hindi, or English.</p>
+            <p class="text-xs text-[#5F6368] mb-5">Photograph physical credit register in Kannada, Hindi, or English.</p>
 
             <!-- Drag & Drop Zone -->
-            <div id="drop-zone" class="border-2 border-dashed border-slate-700 hover:border-indigo-500/80 bg-slate-950/60 rounded-xl p-6 text-center cursor-pointer transition relative group">
+            <div id="drop-zone" class="border-2 border-dashed border-[#DADCE0] hover:border-[#0B57D0] bg-[#FFFFFF] hover:bg-[#F8FAFD] rounded-[24px] p-7 text-center cursor-pointer transition relative group">
               <input type="file" id="file-input" accept="image/*" class="hidden">
-              <div class="w-12 h-12 mx-auto rounded-full bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition">
-                <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+              <div class="w-14 h-14 mx-auto rounded-full bg-[#D3E3FD] flex items-center justify-center text-[#0842A0] group-hover:scale-105 transition">
+                <i data-lucide="upload-cloud" class="w-7 h-7"></i>
               </div>
-              <p class="mt-3 text-sm font-semibold text-slate-200">Drop ledger photo here or <span class="text-emerald-400 underline">browse</span></p>
-              <p class="text-[11px] text-slate-500 mt-1">Supports JPG, PNG, WEBP &bull; Multilingual handwritten entries</p>
-              <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-center">
-                <a href="/static/samples/synthetic_test_ledger.jpg" download="synthetic_test_ledger.jpg" class="inline-flex items-center text-[11px] text-indigo-400 hover:text-indigo-300 font-medium transition" onclick="event.stopPropagation()">
-                  <i data-lucide="download" class="w-3.5 h-3.5 mr-1 text-emerald-400"></i> Download Synthetic Test Ledger JPG
+              <p class="mt-3.5 text-sm font-semibold text-[#191C1D]">Drop ledger photo here or <span class="text-[#0B57D0] underline font-bold">browse</span></p>
+              <p class="text-[12px] text-[#5F6368] mt-1">Supports JPG, PNG, WEBP &bull; Multilingual handwritten entries</p>
+
+              <div class="mt-4 pt-3 border-t border-[#DADCE0] flex items-center justify-center">
+                <a href="/static/samples/synthetic_test_ledger.jpg" download="synthetic_test_ledger.jpg" class="inline-flex items-center text-xs text-[#0B57D0] hover:underline font-medium transition" onclick="event.stopPropagation()">
+                  <i data-lucide="download" class="w-3.5 h-3.5 mr-1 text-[#188038]"></i> Download Synthetic Test Ledger JPG
                 </a>
               </div>
             </div>
 
             <!-- Instant Judging Presets -->
-            <div class="mt-5">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold text-slate-300 flex items-center">
-                  <i data-lucide="sparkles" class="w-3.5 h-3.5 mr-1.5 text-amber-400"></i> Instant 1-Click Judging Demos
+            <div class="mt-6">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-[#444746] flex items-center uppercase tracking-wider">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 mr-1.5 text-[#F9AB00]"></i> Instant 1-Click Judging Demos
                 </span>
-                <span class="text-[10px] text-slate-500">Zero-setup</span>
+                <span class="text-[11px] text-[#5F6368]">Zero-setup</span>
               </div>
-              <div class="space-y-2">
-                <button data-sample="synthetic_test_ledger" class="sample-preset-btn w-full text-left p-2.5 rounded-lg border border-indigo-500/80 hover:border-emerald-400 bg-indigo-950/40 hover:bg-indigo-900/40 transition flex items-center justify-between group shadow-md shadow-indigo-950/50">
+
+              <div class="space-y-2.5">
+                <button data-sample="synthetic_test_ledger" class="sample-preset-btn w-full text-left p-3.5 rounded-[20px] border border-[#0B57D0] bg-[#E8F0FE] hover:bg-[#D3E3FD] transition flex items-center justify-between group shadow-sm">
                   <div class="flex items-center space-x-3">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#188038] animate-pulse"></span>
                     <div>
-                      <div class="text-xs font-bold text-white group-hover:text-emerald-300">Shree Balaji Stores (Synthetic 10-Row HD Ledger)</div>
-                      <div class="text-[10px] text-indigo-300/80">Page 27 &bull; 10 transactions &bull; Kannada/Hindi/English &bull; Water smudge flag &bull; ₹8,300 Total</div>
+                      <div class="text-xs font-bold text-[#0842A0] group-hover:text-[#0B57D0]">Shree Balaji Stores (Synthetic 10-Row HD Ledger)</div>
+                      <div class="text-[11px] text-[#444746]">Page 27 &bull; 10 transactions &bull; Kannada/Hindi/English &bull; ₹8,300 Total</div>
                     </div>
                   </div>
-                  <span class="text-[11px] text-emerald-300 font-bold group-hover:translate-x-0.5 transition">Audit &rarr;</span>
+                  <span class="text-xs text-[#0B57D0] font-bold group-hover:translate-x-1 transition">&rarr;</span>
                 </button>
 
-                <button data-sample="ledger_sample_kannada_english" class="sample-preset-btn w-full text-left p-2.5 rounded-lg border border-slate-800 hover:border-emerald-500/60 bg-slate-950/50 hover:bg-slate-800/60 transition flex items-center justify-between group">
+                <button data-sample="ledger_sample_kannada_english" class="sample-preset-btn w-full text-left p-3.5 rounded-[20px] border border-[#DADCE0] hover:border-[#0B57D0] bg-[#FFFFFF] hover:bg-[#F8FAFD] transition flex items-center justify-between group">
                   <div class="flex items-center space-x-3">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#0B57D0]"></span>
                     <div>
-                      <div class="text-xs font-medium text-slate-200 group-hover:text-emerald-300">Karnataka Kirana (Kannada + English)</div>
-                      <div class="text-[10px] text-slate-500">Page 14 &bull; 8 entries &bull; ₹11,280 Debit &bull; Accurate Stated Balance</div>
+                      <div class="text-xs font-semibold text-[#191C1D]">Karnataka Kirana (Kannada + English)</div>
+                      <div class="text-[11px] text-[#5F6368]">Page 14 &bull; 8 entries &bull; ₹11,280 Debit &bull; Accurate Stated Balance</div>
                     </div>
                   </div>
-                  <span class="text-[11px] text-emerald-400 group-hover:translate-x-0.5 transition font-semibold">Load &rarr;</span>
+                  <span class="text-xs text-[#5F6368] font-bold group-hover:translate-x-1 transition">&rarr;</span>
                 </button>
 
-                <button data-sample="ledger_sample_hindi_devanagari" class="sample-preset-btn w-full text-left p-2.5 rounded-lg border border-slate-800 hover:border-indigo-500/60 bg-slate-950/50 hover:bg-slate-800/60 transition flex items-center justify-between group">
+                <button data-sample="ledger_sample_hindi_devanagari" class="sample-preset-btn w-full text-left p-3.5 rounded-[20px] border border-[#DADCE0] hover:border-[#0B57D0] bg-[#FFFFFF] hover:bg-[#F8FAFD] transition flex items-center justify-between group">
                   <div class="flex items-center space-x-3">
-                    <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#FBBC05]"></span>
                     <div>
-                      <div class="text-xs font-medium text-slate-200 group-hover:text-indigo-300">Shri Ganesh Bhandar (Hindi Devanagari)</div>
-                      <div class="text-[10px] text-slate-500">Page 32 &bull; 7 entries &bull; Udhaar / Rokda Jama &bull; Hindi script transliteration</div>
+                      <div class="text-xs font-semibold text-[#191C1D]">Shri Ganesh Bhandar (Hindi Devanagari)</div>
+                      <div class="text-[11px] text-[#5F6368]">Page 32 &bull; 7 entries &bull; Udhaar / Rokda Jama &bull; Hindi script transliteration</div>
                     </div>
                   </div>
-                  <span class="text-[11px] text-indigo-400 group-hover:translate-x-0.5 transition font-semibold">Load &rarr;</span>
+                  <span class="text-xs text-[#5F6368] font-bold group-hover:translate-x-1 transition">&rarr;</span>
                 </button>
 
-                <button data-sample="ledger_sample_discrepancy_test" class="sample-preset-btn w-full text-left p-2.5 rounded-lg border border-slate-800 hover:border-rose-500/60 bg-slate-950/50 hover:bg-slate-800/60 transition flex items-center justify-between group">
+                <button data-sample="ledger_sample_discrepancy_test" class="sample-preset-btn w-full text-left p-3.5 rounded-[20px] border border-[#DADCE0] hover:border-[#D93025] bg-[#FFFFFF] hover:bg-[#FCE8E6]/40 transition flex items-center justify-between group">
                   <div class="flex items-center space-x-3">
-                    <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#D93025]"></span>
                     <div>
-                      <div class="text-xs font-medium text-slate-200 group-hover:text-rose-300">Rao & Sons (Arithmetic Mismatch Stress Test)</div>
-                      <div class="text-[10px] text-slate-500">Demonstrates Python Verifier catching handwritten math calculation errors!</div>
+                      <div class="text-xs font-semibold text-[#191C1D] group-hover:text-[#D93025]">Rao & Sons (Arithmetic Mismatch Stress Test)</div>
+                      <div class="text-[11px] text-[#5F6368]">Catches handwritten math calculation errors with Python verifier!</div>
                     </div>
                   </div>
-                  <span class="text-[11px] text-rose-400 group-hover:translate-x-0.5 transition font-semibold">Audit &rarr;</span>
+                  <span class="text-xs text-[#D93025] font-bold group-hover:translate-x-1 transition">&rarr;</span>
                 </button>
               </div>
             </div>
 
             <!-- Analysis Trigger Button -->
-            <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between">
-              <span id="selected-file-label" class="text-xs text-slate-400 truncate max-w-[200px]">No file selected</span>
-              <button id="btn-process-scan" disabled class="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-medium text-xs px-4 py-2.5 rounded-lg shadow transition flex items-center">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 mr-1.5"></i>
+            <div class="mt-6 pt-4 border-t border-[#DADCE0] flex items-center justify-between">
+              <span id="selected-file-label" class="text-xs text-[#5F6368] truncate max-w-[200px]">No file selected</span>
+              <button id="btn-process-scan" disabled class="btn-google-primary text-xs">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
                 <span>Extract with Gemini</span>
               </button>
             </div>
           </div>
 
-          <!-- Architecture & Value Flow card -->
-          <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-4">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center">
-              <i data-lucide="cpu" class="w-3.5 h-3.5 mr-1.5 text-emerald-400"></i> The LedgerLens Contract
+          <!-- The Google Contract Card -->
+          <div class="google-card-sm bg-[#FFFFFF]">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#444746] mb-3 flex items-center font-google-sans">
+              <i data-lucide="cpu" class="w-3.5 h-3.5 mr-1.5 text-[#188038]"></i> The LedgerLens Contract
             </h3>
-            <div class="space-y-2.5 text-xs text-slate-300">
+            <div class="space-y-2.5 text-xs text-[#444746]">
               <div class="flex items-start space-x-2">
-                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-mono">1</span>
-                <p><strong class="text-white">Multimodal Ingestion:</strong> Gemini 3.8 / 4 reads regional scripts (Kannada, Hindi, English).</p>
+                <span class="w-5 h-5 rounded-full bg-[#D3E3FD] text-[#0842A0] text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
+                <p><strong class="text-[#191C1D]">Multimodal Ingestion:</strong> Gemini 3.8 / 4 reads regional scripts (Kannada, Hindi, English).</p>
               </div>
               <div class="flex items-start space-x-2">
-                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-mono">2</span>
-                <p><strong class="text-white">Deterministic Verification:</strong> Python cross-checks line running totals and stated balances.</p>
+                <span class="w-5 h-5 rounded-full bg-[#D3E3FD] text-[#0842A0] text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
+                <p><strong class="text-[#191C1D]">Deterministic Verification:</strong> Python checks line running totals and stated balances.</p>
               </div>
               <div class="flex items-start space-x-2">
-                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-mono">3</span>
-                <p><strong class="text-white">Human Gate:</strong> Discrepancies and uncertain handwriting are flagged for one-click merchant review.</p>
+                <span class="w-5 h-5 rounded-full bg-[#D3E3FD] text-[#0842A0] text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
+                <p><strong class="text-[#191C1D]">Human Gate:</strong> Discrepancies and uncertain handwriting are flagged for one-click merchant review.</p>
               </div>
             </div>
           </div>
@@ -216,53 +217,53 @@
 
         <!-- Right Column: Dual Interactive Viewer & Live Extraction -->
         <div class="lg:col-span-7">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col h-[680px]">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div class="google-card flex flex-col h-[700px]">
+            <div class="flex items-center justify-between pb-3.5 border-b border-[#DADCE0]">
               <div class="flex items-center space-x-2">
-                <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i>
-                <h3 class="text-sm font-semibold text-white">Document & Extraction Inspector</h3>
+                <i data-lucide="file-text" class="w-4 h-4 text-[#0B57D0]"></i>
+                <h3 class="text-base font-bold text-[#191C1D] font-google-sans">Document & Extraction Inspector</h3>
               </div>
-              <div id="scan-status-pill" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
+              <div id="scan-status-pill" class="text-xs px-3 py-1 rounded-full bg-[#F1F3F4] text-[#444746] font-medium border border-[#DADCE0]">
                 Ready to inspect
               </div>
             </div>
 
             <!-- Preview Container -->
-            <div class="flex-1 mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 overflow-hidden relative">
+            <div class="flex-1 mt-5 grid grid-cols-1 md:grid-cols-2 gap-5 overflow-hidden relative">
 
               <!-- Left: Document Image Canvas with Scanning Laser Overlay -->
-              <div class="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden relative flex items-center justify-center p-2 group">
-                <div id="image-placeholder" class="text-center p-6 text-slate-500">
-                  <i data-lucide="image-off" class="w-10 h-10 mx-auto text-slate-700 mb-2"></i>
+              <div class="bg-[#F8F9FA] rounded-[20px] border border-[#DADCE0] overflow-hidden relative flex items-center justify-center p-3 group">
+                <div id="image-placeholder" class="text-center p-6 text-[#5F6368]">
+                  <i data-lucide="image-off" class="w-10 h-10 mx-auto text-[#BDC1C6] mb-2"></i>
                   <p class="text-xs">Select or upload a ledger photo to view</p>
                 </div>
-                <img id="document-preview-img" class="hidden max-h-full max-w-full object-contain rounded shadow-lg" alt="Ledger Page">
+                <img id="document-preview-img" class="hidden max-h-full max-w-full object-contain rounded-lg shadow-sm" alt="Ledger Page">
                 
                 <!-- Laser scan animation bar -->
-                <div id="scan-laser" class="hidden absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_15px_#34d399] animate-laser"></div>
+                <div id="scan-laser" class="hidden absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#0B57D0] to-transparent shadow-[0_0_12px_#0B57D0] animate-laser"></div>
               </div>
 
               <!-- Right: Extraction Feed / Raw Rows preview -->
-              <div class="bg-slate-950 rounded-xl border border-slate-800 p-4 flex flex-col overflow-hidden">
-                <div class="flex items-center justify-between pb-2 border-b border-slate-800/80 mb-2">
-                  <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Extracted Data Stream</span>
-                  <span id="detected-langs" class="text-[10px] text-slate-500">Languages: --</span>
+              <div class="bg-[#F8F9FA] rounded-[20px] border border-[#DADCE0] p-4 flex flex-col overflow-hidden">
+                <div class="flex items-center justify-between pb-2 border-b border-[#DADCE0] mb-3">
+                  <span class="text-xs font-bold text-[#444746] uppercase tracking-wider">Extracted Data Stream</span>
+                  <span id="detected-langs" class="text-[11px] text-[#5F6368]">Languages: --</span>
                 </div>
 
                 <div id="extracted-rows-stream" class="flex-1 overflow-y-auto space-y-2.5 pr-1">
-                  <div class="text-center py-12 text-slate-600 text-xs">
+                  <div class="text-center py-16 text-[#5F6368] text-xs">
                     No active scan. Select a sample or upload a photo to start extraction.
                   </div>
                 </div>
 
                 <!-- Footer Jump to Audit Button -->
-                <div id="jump-to-audit-box" class="hidden pt-3 border-t border-slate-800 flex items-center justify-between">
-                  <div class="text-xs text-slate-400">
-                    <span id="scan-entry-count" class="font-bold text-white">0</span> entries ready
+                <div id="jump-to-audit-box" class="hidden pt-3 border-t border-[#DADCE0] flex items-center justify-between">
+                  <div class="text-xs text-[#444746]">
+                    <span id="scan-entry-count" class="font-bold text-[#191C1D]">0</span> entries ready
                   </div>
-                  <button id="btn-jump-audit" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2 rounded-lg flex items-center transition shadow">
+                  <button id="btn-jump-audit" class="btn-google-primary text-xs">
                     <span>Open Verification Audit</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-1.5"></i>
+                    <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
                   </button>
                 </div>
               </div>
@@ -281,66 +282,66 @@
       <div class="space-y-6">
 
         <!-- Top Verification Summary Banner -->
-        <div id="verification-banner" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
-          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
+        <div id="verification-banner" class="google-card">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#DADCE0]">
             <div>
-              <div class="flex items-center space-x-2">
-                <h2 class="text-base font-bold text-white">Arithmetic Verification & Quality Audit</h2>
-                <span id="verif-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <div class="flex items-center space-x-2.5">
+                <h2 class="text-lg font-bold text-[#191C1D] font-google-sans">Arithmetic Verification & Quality Audit</h2>
+                <span id="verif-status-badge" class="px-3 py-0.5 rounded-full text-xs font-semibold bg-[#E6F4EA] text-[#188038] border border-[#34A853]/30">
                   Verification Active
                 </span>
               </div>
-              <p class="text-xs text-slate-400 mt-0.5">Python math check compares handwritten column sums with line-by-line calculations before saving.</p>
+              <p class="text-xs text-[#5F6368] mt-1">Python math check compares handwritten column sums with line-by-line calculations before saving.</p>
             </div>
 
             <div class="flex items-center space-x-3">
-              <button id="btn-reverify" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium px-3.5 py-2 rounded-lg border border-slate-700 flex items-center transition">
-                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 mr-1.5 text-indigo-400"></i>
+              <button id="btn-reverify" class="btn-google-outlined text-xs">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                 <span>Re-Check Math</span>
               </button>
-              <button id="btn-commit-khata" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold px-4 py-2 rounded-lg shadow-lg shadow-emerald-900/30 flex items-center transition">
-                <i data-lucide="check-circle-2" class="w-4 h-4 mr-1.5"></i>
+              <button id="btn-commit-khata" class="btn-google-primary text-xs">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                 <span>Approve & Commit to Khata</span>
               </button>
             </div>
           </div>
 
           <!-- Scoreboard Metrics -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-4">
-            <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-3.5">
-              <span class="text-[11px] uppercase tracking-wider text-slate-400">Total Udhaar (Debit)</span>
-              <div class="flex items-baseline justify-between mt-1">
-                <span id="val-calc-debit" class="text-lg font-bold text-rose-400">₹0.00</span>
-                <span id="val-stated-debit" class="text-xs text-slate-500">Stated: ₹0.00</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-5">
+            <div class="bg-[#FFFFFF] border border-[#DADCE0] rounded-[20px] p-4 shadow-sm">
+              <span class="text-[11px] uppercase tracking-wider font-bold text-[#5F6368]">Total Udhaar (Debit)</span>
+              <div class="flex items-baseline justify-between mt-1.5">
+                <span id="val-calc-debit" class="text-xl font-bold text-[#D93025]">₹0.00</span>
+                <span id="val-stated-debit" class="text-xs text-[#5F6368]">Stated: ₹0.00</span>
               </div>
-              <div id="delta-debit" class="text-[10px] text-slate-500 mt-1">&Delta; Mismatch: ₹0.00</div>
+              <div id="delta-debit" class="text-[11px] text-[#5F6368] mt-1">&Delta; Mismatch: ₹0.00</div>
             </div>
 
-            <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-3.5">
-              <span class="text-[11px] uppercase tracking-wider text-slate-400">Total Jama (Credit)</span>
-              <div class="flex items-baseline justify-between mt-1">
-                <span id="val-calc-credit" class="text-lg font-bold text-emerald-400">₹0.00</span>
-                <span id="val-stated-credit" class="text-xs text-slate-500">Stated: ₹0.00</span>
+            <div class="bg-[#FFFFFF] border border-[#DADCE0] rounded-[20px] p-4 shadow-sm">
+              <span class="text-[11px] uppercase tracking-wider font-bold text-[#5F6368]">Total Jama (Credit)</span>
+              <div class="flex items-baseline justify-between mt-1.5">
+                <span id="val-calc-credit" class="text-xl font-bold text-[#188038]">₹0.00</span>
+                <span id="val-stated-credit" class="text-xs text-[#5F6368]">Stated: ₹0.00</span>
               </div>
-              <div id="delta-credit" class="text-[10px] text-slate-500 mt-1">&Delta; Mismatch: ₹0.00</div>
+              <div id="delta-credit" class="text-[11px] text-[#5F6368] mt-1">&Delta; Mismatch: ₹0.00</div>
             </div>
 
-            <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-3.5">
-              <span class="text-[11px] uppercase tracking-wider text-slate-400">Net Calculated Balance</span>
-              <div class="flex items-baseline justify-between mt-1">
-                <span id="val-calc-balance" class="text-lg font-bold text-indigo-400">₹0.00</span>
-                <span id="val-stated-balance" class="text-xs text-slate-500">Stated: ₹0.00</span>
+            <div class="bg-[#FFFFFF] border border-[#DADCE0] rounded-[20px] p-4 shadow-sm">
+              <span class="text-[11px] uppercase tracking-wider font-bold text-[#5F6368]">Net Calculated Balance</span>
+              <div class="flex items-baseline justify-between mt-1.5">
+                <span id="val-calc-balance" class="text-xl font-bold text-[#0B57D0]">₹0.00</span>
+                <span id="val-stated-balance" class="text-xs text-[#5F6368]">Stated: ₹0.00</span>
               </div>
-              <div id="delta-balance" class="text-[10px] text-slate-500 mt-1">&Delta; Mismatch: ₹0.00</div>
+              <div id="delta-balance" class="text-[11px] text-[#5F6368] mt-1">&Delta; Mismatch: ₹0.00</div>
             </div>
 
-            <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-3.5">
-              <span class="text-[11px] uppercase tracking-wider text-slate-400">OCR Confidence Score</span>
-              <div class="flex items-baseline justify-between mt-1">
-                <span id="val-avg-confidence" class="text-lg font-bold text-emerald-400">--%</span>
-                <span id="val-issue-count" class="text-xs text-amber-400">0 flags</span>
+            <div class="bg-[#FFFFFF] border border-[#DADCE0] rounded-[20px] p-4 shadow-sm">
+              <span class="text-[11px] uppercase tracking-wider font-bold text-[#5F6368]">OCR Confidence Score</span>
+              <div class="flex items-baseline justify-between mt-1.5">
+                <span id="val-avg-confidence" class="text-xl font-bold text-[#188038]">--%</span>
+                <span id="val-issue-count" class="text-xs text-[#B06000]">0 flags</span>
               </div>
-              <div class="text-[10px] text-slate-500 mt-1">Human audit recommended</div>
+              <div class="text-[11px] text-[#5F6368] mt-1">Human audit recommended</div>
             </div>
           </div>
 
@@ -351,18 +352,18 @@
         </div>
 
         <!-- Interactive Audit Table -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+        <div class="google-card">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-sm font-bold text-slate-200 flex items-center">
-              <i data-lucide="table" class="w-4 h-4 mr-2 text-indigo-400"></i> Line-by-Line Ledger Review Table
+            <h3 class="text-sm font-bold text-[#191C1D] flex items-center font-google-sans">
+              <i data-lucide="table" class="w-4 h-4 mr-2 text-[#0B57D0]"></i> Line-by-Line Ledger Review Table
             </h3>
-            <span class="text-xs text-slate-500">Click any field to edit directly before committing</span>
+            <span class="text-xs text-[#5F6368]">Click any field to edit directly before committing</span>
           </div>
 
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse">
               <thead>
-                <tr class="border-b border-slate-800 text-slate-400 font-semibold bg-slate-950/50">
+                <tr class="border-b border-[#DADCE0] text-[#5F6368] font-bold bg-[#F8F9FA]">
                   <th class="py-3 px-3 w-12">#</th>
                   <th class="py-3 px-3 w-28">Date</th>
                   <th class="py-3 px-3">Customer Name</th>
@@ -374,7 +375,7 @@
                   <th class="py-3 px-3 w-20 text-center">Status</th>
                 </tr>
               </thead>
-              <tbody id="audit-table-body" class="divide-y divide-slate-800/60 font-mono">
+              <tbody id="audit-table-body" class="divide-y divide-[#DADCE0]">
                 <!-- Dynamically filled -->
               </tbody>
             </table>
@@ -392,132 +393,132 @@
 
         <!-- Metrics Overview Tiles -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg relative overflow-hidden">
-            <div class="w-2 h-full absolute left-0 top-0 bg-rose-500"></div>
+          <div class="google-card relative overflow-hidden">
+            <div class="w-2 h-full absolute left-0 top-0 bg-[#D93025]"></div>
             <div class="flex justify-between items-start">
               <div>
-                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Outstanding Udhaar</p>
-                <h3 id="dash-total-udhaar" class="text-2xl font-extrabold text-white mt-1">₹0.00</h3>
+                <p class="text-xs font-bold text-[#5F6368] uppercase tracking-wider">Total Outstanding Udhaar</p>
+                <h3 id="dash-total-udhaar" class="text-2xl font-bold text-[#191C1D] mt-1 font-google-sans">₹0.00</h3>
               </div>
-              <div class="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">
+              <div class="w-11 h-11 rounded-2xl bg-[#FCE8E6] flex items-center justify-center text-[#D93025]">
                 <i data-lucide="wallet" class="w-5 h-5"></i>
               </div>
             </div>
-            <p class="text-[11px] text-slate-500 mt-3 flex items-center">
-              <i data-lucide="users" class="w-3.5 h-3.5 mr-1 text-slate-400"></i>
+            <p class="text-[12px] text-[#5F6368] mt-3.5 flex items-center">
+              <i data-lucide="users" class="w-3.5 h-3.5 mr-1 text-[#444746]"></i>
               <span id="dash-active-debtors">0</span> customers with pending dues
             </p>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg relative overflow-hidden">
-            <div class="w-2 h-full absolute left-0 top-0 bg-emerald-500"></div>
+          <div class="google-card relative overflow-hidden">
+            <div class="w-2 h-full absolute left-0 top-0 bg-[#188038]"></div>
             <div class="flex justify-between items-start">
               <div>
-                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Repaid (Jama)</p>
-                <h3 id="dash-total-credit" class="text-2xl font-extrabold text-white mt-1">₹0.00</h3>
+                <p class="text-xs font-bold text-[#5F6368] uppercase tracking-wider">Total Repaid (Jama)</p>
+                <h3 id="dash-total-credit" class="text-2xl font-bold text-[#191C1D] mt-1 font-google-sans">₹0.00</h3>
               </div>
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <div class="w-11 h-11 rounded-2xl bg-[#E6F4EA] flex items-center justify-center text-[#188038]">
                 <i data-lucide="arrow-down-left" class="w-5 h-5"></i>
               </div>
             </div>
-            <p class="text-[11px] text-slate-500 mt-3">Repayment collection velocity active</p>
+            <p class="text-[12px] text-[#5F6368] mt-3.5">Repayment collection velocity active</p>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg relative overflow-hidden">
-            <div class="w-2 h-full absolute left-0 top-0 bg-amber-500"></div>
+          <div class="google-card relative overflow-hidden">
+            <div class="w-2 h-full absolute left-0 top-0 bg-[#F9AB00]"></div>
             <div class="flex justify-between items-start">
               <div>
-                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">High Risk Accounts</p>
-                <h3 id="dash-high-risk-count" class="text-2xl font-extrabold text-amber-400 mt-1">0</h3>
+                <p class="text-xs font-bold text-[#5F6368] uppercase tracking-wider">High Risk Accounts</p>
+                <h3 id="dash-high-risk-count" class="text-2xl font-bold text-[#B06000] mt-1 font-google-sans">0</h3>
               </div>
-              <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+              <div class="w-11 h-11 rounded-2xl bg-[#FEF7E0] flex items-center justify-center text-[#B06000]">
                 <i data-lucide="alert-triangle" class="w-5 h-5"></i>
               </div>
             </div>
-            <p class="text-[11px] text-slate-500 mt-3">Late payers exceeding 30+ days</p>
+            <p class="text-[12px] text-[#5F6368] mt-3.5">Late payers exceeding 30+ days</p>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg relative overflow-hidden">
-            <div class="w-2 h-full absolute left-0 top-0 bg-indigo-500"></div>
+          <div class="google-card relative overflow-hidden">
+            <div class="w-2 h-full absolute left-0 top-0 bg-[#0B57D0]"></div>
             <div class="flex justify-between items-start">
               <div>
-                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Digitized Scans</p>
-                <h3 id="dash-scan-count" class="text-2xl font-extrabold text-white mt-1">0</h3>
+                <p class="text-xs font-bold text-[#5F6368] uppercase tracking-wider">Digitized Scans</p>
+                <h3 id="dash-scan-count" class="text-2xl font-bold text-[#191C1D] mt-1 font-google-sans">0</h3>
               </div>
-              <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+              <div class="w-11 h-11 rounded-2xl bg-[#D3E3FD] flex items-center justify-center text-[#0842A0]">
                 <i data-lucide="book-open" class="w-5 h-5"></i>
               </div>
             </div>
-            <p class="text-[11px] text-slate-500 mt-3">Physical pages archived in Cloud DB</p>
+            <p class="text-[12px] text-[#5F6368] mt-3.5">Physical pages archived in Cloud DB</p>
           </div>
         </div>
 
         <!-- Aging Schedule Chart & Risk Breakdown -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
-            <h3 class="text-sm font-bold text-slate-200 mb-1 flex items-center">
-              <i data-lucide="bar-chart-2" class="w-4 h-4 mr-2 text-indigo-400"></i> Udhaar Aging Schedule (Days Overdue)
+          <div class="lg:col-span-7 google-card">
+            <h3 class="text-base font-bold text-[#191C1D] mb-1 flex items-center font-google-sans">
+              <i data-lucide="bar-chart-2" class="w-4 h-4 mr-2 text-[#0B57D0]"></i> Udhaar Aging Schedule (Days Overdue)
             </h3>
-            <p class="text-xs text-slate-500 mb-4">Breakdown of pending receivables across aging duration brackets</p>
+            <p class="text-xs text-[#5F6368] mb-4">Breakdown of pending receivables across aging duration brackets</p>
             <div class="h-64 relative">
               <canvas id="agingChart"></canvas>
             </div>
           </div>
 
-          <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+          <div class="lg:col-span-5 google-card flex flex-col justify-between">
             <div>
-              <h3 class="text-sm font-bold text-slate-200 mb-1 flex items-center">
-                <i data-lucide="shield-alert" class="w-4 h-4 mr-2 text-emerald-400"></i> AI Risk Scoring Engine
+              <h3 class="text-base font-bold text-[#191C1D] mb-1 flex items-center font-google-sans">
+                <i data-lucide="shield-alert" class="w-4 h-4 mr-2 text-[#188038]"></i> AI Risk Scoring Engine
               </h3>
-              <p class="text-xs text-slate-500 mb-4">Rule-based scoring formula: Aging Days (45%) + Repayment Ratio (35%) + Outstanding Volume (20%)</p>
+              <p class="text-xs text-[#5F6368] mb-4">Rule-based scoring formula: Aging Days (45%) + Repayment Ratio (35%) + Outstanding Volume (20%)</p>
 
               <div class="space-y-3">
-                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between">
+                <div class="p-3.5 rounded-[20px] bg-[#FFFFFF] border border-[#DADCE0] flex items-center justify-between">
                   <div>
-                    <span class="text-xs font-semibold text-emerald-400">Low Risk (Prompt)</span>
-                    <p class="text-[10px] text-slate-500">Regular settlements, score &lt; 35</p>
+                    <span class="text-xs font-bold text-[#188038]">Low Risk (Prompt)</span>
+                    <p class="text-[11px] text-[#5F6368]">Regular settlements, score &lt; 35</p>
                   </div>
-                  <span id="count-low-risk" class="text-sm font-bold text-white px-2 py-0.5 rounded bg-slate-800">0</span>
+                  <span id="count-low-risk" class="text-sm font-bold text-[#191C1D] px-2.5 py-0.5 rounded-full bg-[#E6F4EA]">0</span>
                 </div>
 
-                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between">
+                <div class="p-3.5 rounded-[20px] bg-[#FFFFFF] border border-[#DADCE0] flex items-center justify-between">
                   <div>
-                    <span class="text-xs font-semibold text-amber-400">Medium Risk (Slow Paying)</span>
-                    <p class="text-[10px] text-slate-500">15-30 days pending, score 35-59</p>
+                    <span class="text-xs font-bold text-[#B06000]">Medium Risk (Slow Paying)</span>
+                    <p class="text-[11px] text-[#5F6368]">15-30 days pending, score 35-59</p>
                   </div>
-                  <span id="count-med-risk" class="text-sm font-bold text-white px-2 py-0.5 rounded bg-slate-800">0</span>
+                  <span id="count-med-risk" class="text-sm font-bold text-[#191C1D] px-2.5 py-0.5 rounded-full bg-[#FEF7E0]">0</span>
                 </div>
 
-                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between">
+                <div class="p-3.5 rounded-[20px] bg-[#FFFFFF] border border-[#DADCE0] flex items-center justify-between">
                   <div>
-                    <span class="text-xs font-semibold text-rose-400">High Risk (Default Alert)</span>
-                    <p class="text-[10px] text-slate-500">&gt; 30 days, low repayment ratio, score &ge; 60</p>
+                    <span class="text-xs font-bold text-[#D93025]">High Risk (Default Alert)</span>
+                    <p class="text-[11px] text-[#5F6368]">&gt; 30 days, low repayment ratio, score &ge; 60</p>
                   </div>
-                  <span id="count-high-risk" class="text-sm font-bold text-white px-2 py-0.5 rounded bg-slate-800">0</span>
+                  <span id="count-high-risk" class="text-sm font-bold text-[#191C1D] px-2.5 py-0.5 rounded-full bg-[#FCE8E6]">0</span>
                 </div>
               </div>
             </div>
 
-            <div class="mt-4 p-3 rounded-xl bg-indigo-950/30 border border-indigo-800/40 text-[11px] text-indigo-300">
-              <i data-lucide="info" class="w-3.5 h-3.5 inline mr-1"></i>
+            <div class="mt-4 p-3.5 rounded-[20px] bg-[#E8F0FE] border border-[#D3E3FD] text-xs text-[#0842A0]">
+              <i data-lucide="info" class="w-3.5 h-3.5 inline mr-1 text-[#0B57D0]"></i>
               Use the Smart Reminders tab to draft culturally polite regional follow-ups for high-risk accounts.
             </div>
           </div>
         </div>
 
         <!-- Customer Accounts Risk Table -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+        <div class="google-card">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <h3 class="text-sm font-bold text-slate-200 flex items-center">
-              <i data-lucide="users" class="w-4 h-4 mr-2 text-indigo-400"></i> Customer Credit Health & Risk Registry
+            <h3 class="text-base font-bold text-[#191C1D] flex items-center font-google-sans">
+              <i data-lucide="users" class="w-4 h-4 mr-2 text-[#0B57D0]"></i> Customer Credit Health & Risk Registry
             </h3>
-            <span class="text-xs text-slate-500">Sorted by highest outstanding balance</span>
+            <span class="text-xs text-[#5F6368]">Sorted by highest outstanding balance</span>
           </div>
 
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse">
               <thead>
-                <tr class="border-b border-slate-800 text-slate-400 font-semibold bg-slate-950/50">
+                <tr class="border-b border-[#DADCE0] text-[#5F6368] font-bold bg-[#F8F9FA]">
                   <th class="py-3 px-3">Customer Name</th>
                   <th class="py-3 px-3">Contact</th>
                   <th class="py-3 px-3 text-right">Total Debit (₹)</th>
@@ -529,7 +530,7 @@
                   <th class="py-3 px-3 text-center">Action</th>
                 </tr>
               </thead>
-              <tbody id="customer-table-body" class="divide-y divide-slate-800/60 font-mono">
+              <tbody id="customer-table-body" class="divide-y divide-[#DADCE0]">
                 <!-- Dynamically populated -->
               </tbody>
             </table>
@@ -543,37 +544,37 @@
     <!-- TAB 4: SMART MULTILINGUAL REMINDERS -->
     <!-- ========================================== -->
     <section id="tab-reminders" class="tab-content hidden">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
         <!-- Left: Draft Controls -->
         <div class="lg:col-span-5 space-y-6">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <div class="google-card">
             <div class="flex items-center space-x-2 mb-1">
-              <i data-lucide="message-square-plus" class="w-4 h-4 text-emerald-400"></i>
-              <h2 class="text-sm font-bold text-white uppercase tracking-wider">Draft Payment Reminder</h2>
+              <i data-lucide="message-square-plus" class="w-4 h-4 text-[#0B57D0]"></i>
+              <h2 class="text-base font-bold text-[#191C1D] font-google-sans">Draft Payment Reminder</h2>
             </div>
-            <p class="text-xs text-slate-400 mb-4">Create culturally sensitive payment follow-ups in regional scripts.</p>
+            <p class="text-xs text-[#5F6368] mb-5">Create culturally sensitive payment follow-ups in regional scripts.</p>
 
             <div class="space-y-4 text-xs">
               <!-- Customer Selector -->
               <div>
-                <label class="block text-slate-300 font-semibold mb-1.5">Select Customer</label>
-                <select id="reminder-customer-select" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-slate-200 focus:border-indigo-500 focus:outline-none">
+                <label class="block text-[#191C1D] font-bold mb-1.5">Select Customer</label>
+                <select id="reminder-customer-select" class="w-full bg-[#FFFFFF] border border-[#DADCE0] rounded-[16px] p-3 text-[#191C1D] focus:border-[#0B57D0] focus:outline-none">
                   <option value="">Choose a customer...</option>
                 </select>
               </div>
 
               <!-- Language Switcher -->
               <div>
-                <label class="block text-slate-300 font-semibold mb-1.5">Language</label>
+                <label class="block text-[#191C1D] font-bold mb-1.5">Language</label>
                 <div class="grid grid-cols-3 gap-2">
-                  <button type="button" data-lang="English" class="lang-btn active py-2 px-3 rounded-lg border border-indigo-500 bg-indigo-600/20 text-indigo-300 font-medium text-center">
+                  <button type="button" data-lang="English" class="lang-btn active py-2 px-3 rounded-full border border-[#0B57D0] bg-[#E8F0FE] text-[#0842A0] font-medium text-center">
                     English
                   </button>
-                  <button type="button" data-lang="Hindi" class="lang-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-950 text-slate-400 font-medium text-center hover:border-slate-600">
+                  <button type="button" data-lang="Hindi" class="lang-btn py-2 px-3 rounded-full border border-[#DADCE0] bg-[#FFFFFF] text-[#444746] font-medium text-center hover:bg-[#F1F3F4]">
                     हिंदी (Hindi)
                   </button>
-                  <button type="button" data-lang="Kannada" class="lang-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-950 text-slate-400 font-medium text-center hover:border-slate-600">
+                  <button type="button" data-lang="Kannada" class="lang-btn py-2 px-3 rounded-full border border-[#DADCE0] bg-[#FFFFFF] text-[#444746] font-medium text-center hover:bg-[#F1F3F4]">
                     ಕನ್ನಡ (Kannada)
                   </button>
                 </div>
@@ -581,96 +582,96 @@
 
               <!-- Tone Switcher -->
               <div>
-                <label class="block text-slate-300 font-semibold mb-1.5">Tone & Urgency</label>
+                <label class="block text-[#191C1D] font-bold mb-1.5">Tone & Urgency</label>
                 <div class="space-y-2">
-                  <label class="flex items-center p-2.5 rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-950 cursor-pointer">
-                    <input type="radio" name="tone" value="Polite & Friendly" checked class="text-indigo-600 focus:ring-0 mr-2.5">
+                  <label class="flex items-center p-3 rounded-[16px] border border-[#DADCE0] hover:bg-[#F8F9FA] bg-[#FFFFFF] cursor-pointer">
+                    <input type="radio" name="tone" value="Polite & Friendly" checked class="text-[#0B57D0] focus:ring-0 mr-3">
                     <div>
-                      <span class="text-slate-200 font-medium">Polite & Friendly</span>
-                      <p class="text-[10px] text-slate-500">For regular valued customers with minor pending</p>
+                      <span class="text-[#191C1D] font-medium">Polite & Friendly</span>
+                      <p class="text-[11px] text-[#5F6368]">For regular valued customers with minor pending</p>
                     </div>
                   </label>
 
-                  <label class="flex items-center p-2.5 rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-950 cursor-pointer">
-                    <input type="radio" name="tone" value="Gentle Reminder" class="text-indigo-600 focus:ring-0 mr-2.5">
+                  <label class="flex items-center p-3 rounded-[16px] border border-[#DADCE0] hover:bg-[#F8F9FA] bg-[#FFFFFF] cursor-pointer">
+                    <input type="radio" name="tone" value="Gentle Reminder" class="text-[#0B57D0] focus:ring-0 mr-3">
                     <div>
-                      <span class="text-slate-200 font-medium">Gentle Reminder</span>
-                      <p class="text-[10px] text-slate-500">15-30 days overdue, mentions active credit line</p>
+                      <span class="text-[#191C1D] font-medium">Gentle Reminder</span>
+                      <p class="text-[11px] text-[#5F6368]">15-30 days overdue, mentions active credit line</p>
                     </div>
                   </label>
 
-                  <label class="flex items-center p-2.5 rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-950 cursor-pointer">
-                    <input type="radio" name="tone" value="Firm & Urgent" class="text-indigo-600 focus:ring-0 mr-2.5">
+                  <label class="flex items-center p-3 rounded-[16px] border border-[#DADCE0] hover:bg-[#F8F9FA] bg-[#FFFFFF] cursor-pointer">
+                    <input type="radio" name="tone" value="Firm & Urgent" class="text-[#0B57D0] focus:ring-0 mr-3">
                     <div>
-                      <span class="text-slate-200 font-medium">Firm & Urgent</span>
-                      <p class="text-[10px] text-slate-500">30+ days overdue, requests payment within 2 days</p>
+                      <span class="text-[#191C1D] font-medium">Firm & Urgent</span>
+                      <p class="text-[11px] text-[#5F6368]">30+ days overdue, requests payment within 2 days</p>
                     </div>
                   </label>
                 </div>
               </div>
 
-              <button id="btn-generate-draft" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 rounded-lg transition shadow flex items-center justify-center">
-                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 mr-2"></i>
+              <button id="btn-generate-draft" class="btn-google-outlined w-full text-xs">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                 <span>Regenerate Draft</span>
               </button>
             </div>
           </div>
 
           <!-- Human-in-the-Loop Safety Rule Card -->
-          <div class="bg-amber-950/20 border border-amber-800/40 rounded-2xl p-4 text-xs text-amber-200/90">
-            <div class="flex items-start space-x-2">
-              <i data-lucide="shield-alert" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+          <div class="p-4 rounded-[20px] bg-[#E8F0FE] border border-[#D3E3FD] text-xs text-[#0842A0]">
+            <div class="flex items-start space-x-2.5">
+              <i data-lucide="shield-alert" class="w-5 h-5 text-[#0B57D0] shrink-0 mt-0.5"></i>
               <div>
-                <strong class="text-amber-300 font-semibold">Human In The Loop Guarantee</strong>
-                <p class="mt-1 text-slate-400">
-                  Per the Gemini Hackathon safety principles, LedgerLens never sends automated messages to customer phones or UPI apps without the merchant's explicit review and approval.
+                <strong class="text-[#0842A0] font-bold">Human In The Loop Guarantee</strong>
+                <p class="mt-1 text-[#444746]">
+                  Per Google Hackathon safety principles, LedgerLens never sends automated messages to customer phones or UPI apps without the merchant's explicit review and approval.
                 </p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Right: Live Message Preview (WhatsApp Styled Bubble) -->
+        <!-- Right: Live Message Preview (Google Material You Styled Bubble) -->
         <div class="lg:col-span-7 space-y-6">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col h-[520px]">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div class="google-card flex flex-col h-[540px]">
+            <div class="flex items-center justify-between pb-3.5 border-b border-[#DADCE0]">
               <div class="flex items-center space-x-2">
-                <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i>
-                <h3 class="text-sm font-semibold text-white">Message Dispatch Preview</h3>
+                <i data-lucide="smartphone" class="w-4 h-4 text-[#0B57D0]"></i>
+                <h3 class="text-base font-bold text-[#191C1D] font-google-sans">Message Dispatch Preview</h3>
               </div>
-              <span id="draft-lang-pill" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+              <span id="draft-lang-pill" class="text-xs font-semibold px-3 py-0.5 rounded-full bg-[#E8F0FE] text-[#0842A0] border border-[#D3E3FD]">
                 English
               </span>
             </div>
 
-            <!-- WhatsApp Bubble Mockup -->
-            <div class="flex-1 bg-[#0b141a] rounded-xl p-6 mt-4 flex flex-col justify-center items-center relative overflow-hidden">
-              <div class="w-full max-w-md bg-[#202c33] text-[#e9edef] rounded-2xl rounded-tl-sm p-4 shadow-xl border border-slate-700/40">
-                <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-700/40 text-[11px] text-slate-400">
-                  <span id="preview-recipient" class="font-bold text-emerald-400">Select customer...</span>
-                  <span id="preview-due" class="text-rose-400 font-mono">₹0.00 Due</span>
+            <!-- Material You Bubble Mockup -->
+            <div class="flex-1 bg-[#F1F3F4] rounded-[24px] p-6 mt-4 flex flex-col justify-center items-center relative overflow-hidden">
+              <div class="w-full max-w-md bg-[#FFFFFF] text-[#191C1D] rounded-[24px] rounded-tl-sm p-5 shadow-sm border border-[#DADCE0]">
+                <div class="flex items-center justify-between pb-2 mb-2 border-b border-[#DADCE0] text-xs text-[#5F6368]">
+                  <span id="preview-recipient" class="font-bold text-[#0B57D0]">Select customer...</span>
+                  <span id="preview-due" class="text-[#D93025] font-bold">₹0.00 Due</span>
                 </div>
-                <p id="preview-message-text" class="text-sm leading-relaxed whitespace-pre-wrap font-sans">
+                <p id="preview-message-text" class="text-sm leading-relaxed whitespace-pre-wrap font-sans text-[#191C1D]">
                   Select a customer from the left to preview the personalized reminder message in their native language.
                 </p>
-                <div class="text-right text-[10px] text-slate-500 mt-2 flex items-center justify-end space-x-1">
+                <div class="text-right text-[11px] text-[#5F6368] mt-3 flex items-center justify-end space-x-1.5">
                   <span>Drafted by LedgerLens</span>
-                  <i data-lucide="check-check" class="w-3.5 h-3.5 text-sky-400"></i>
+                  <i data-lucide="check-check" class="w-4 h-4 text-[#0B57D0]"></i>
                 </div>
               </div>
             </div>
 
             <!-- Dispatch Action Buttons -->
-            <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
-              <span class="text-xs text-slate-500">
+            <div class="pt-4 border-t border-[#DADCE0] flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs text-[#5F6368]">
                 Merchant confirmation required
               </span>
               <div class="flex items-center space-x-3">
-                <button id="btn-approve-log" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-4 py-2 rounded-lg border border-slate-700 transition">
+                <button id="btn-approve-log" class="btn-google-outlined text-xs">
                   Mark Approved & Log
                 </button>
-                <a id="btn-send-whatsapp" href="#" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-lg shadow-lg shadow-emerald-900/30 flex items-center transition">
-                  <i data-lucide="send" class="w-3.5 h-3.5 mr-1.5"></i>
+                <a id="btn-send-whatsapp" href="#" target="_blank" class="btn-google-primary text-xs bg-[#188038] hover:bg-[#137333]">
+                  <i data-lucide="send" class="w-4 h-4"></i>
                   <span>Send via WhatsApp</span>
                 </a>
               </div>
@@ -684,10 +685,10 @@
 
   </main>
 
-  <!-- Notification Toast -->
+  <!-- Google Toast Notification -->
   <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-    <div class="bg-slate-900 border border-emerald-500/50 text-white text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-2">
-      <i id="toast-icon" data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <div class="google-toast flex items-center space-x-2.5">
+      <i id="toast-icon" data-lucide="check-circle" class="w-4 h-4 text-[#34A853]"></i>
       <span id="toast-msg">Action completed</span>
     </div>
   </div>
