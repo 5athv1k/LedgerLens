@@ -1,0 +1,62 @@
+/* Custom styling for LedgerLens */
+
+@keyframes laserMove {
+  0% {
+    top: 0%;
+    opacity: 0.8;
+  }
+  50% {
+    top: 96%;
+    opacity: 1;
+  }
+  100% {
+    top: 0%;
+    opacity: 0.8;
+  }
+}
+
+.animate-laser {
+  animation: laserMove 2.2s ease-in-out infinite;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Editable table cell focus */
+[contenteditable="true"]:focus {
+  outline: 2px solid #6366f1;
+  background-color: rgba(99, 102, 241, 0.15);
+  border-radius: 4px;
+}
+
+.tab-btn.active {
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+.tab-btn:not(.active) {
+  border-color: transparent;
+  color: #94a3b8;
+}
+
+.lang-btn.active {
+  border-color: #6366f1;
+  background-color: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+}

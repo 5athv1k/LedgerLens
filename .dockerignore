@@ -1,0 +1,14 @@
+.env
+.env.*
+.git
+.gitignore
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.venv
+tests/
+ledgerlens.db
+uploads/*.jpg
+uploads/*.png
