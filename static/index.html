@@ -76,6 +76,11 @@
 
       <!-- Right: Action Pills -->
       <div class="flex items-center space-x-2.5">
+        <button id="btn-project-guide" class="btn-action-secondary text-xs" title="Project Overview & Guidance">
+          <i data-lucide="help-circle" class="w-4 h-4 text-[#F9AB00]"></i>
+          <span>How It Works</span>
+        </button>
+
         <button id="btn-audio-summary" class="btn-action-secondary text-xs" title="Listen to Audio Summary">
           <i data-lucide="volume-2" class="w-4 h-4 text-[#0B57D0]"></i>
           <span id="audio-btn-label">Voice Summary</span>
@@ -96,6 +101,38 @@
 
   <!-- Main App Shell -->
   <main class="max-w-7xl mx-auto px-6 py-8">
+
+    <!-- Welcome & Project Guidance Banner (Dismissible) -->
+    <div id="welcome-guide-banner" class="glass-card mb-8 p-5 border-l-4 border-l-[#0B57D0] relative overflow-hidden transition-all">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-start space-x-3.5 max-w-3xl">
+          <div class="w-10 h-10 rounded-2xl bg-[#D3E3FD] flex items-center justify-center text-[#0842A0] shrink-0 mt-0.5 shadow-sm">
+            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <h2 class="text-sm font-bold text-[#1D1D1F]">Welcome to LedgerLens: Purpose, Audience & Quick Start</h2>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#E6F4EA] text-[#188038]">Hackathon Guide</span>
+            </div>
+            <p class="text-xs text-[#515154] mt-1 leading-relaxed">
+              <strong>Who it's for:</strong> India's 12M+ Kirana store owners & family accountants tracking customer credit (<em>Udhaar</em>).<br>
+              <strong>The Problem:</strong> Decades of paper credit history are trapped in handwritten notebooks (<em>Bahi-Khata</em>). Typing them line-by-line is impossible, leading to unrecovered bad debts.<br>
+              <strong>The Flow:</strong> Snap notebook photo in <strong>Kannada, Hindi, or English</strong> &rarr; Gemini 3.8 extracts structured rows &rarr; Deterministic Python audits the math &rarr; Send verified WhatsApp reminders with live UPI QR codes!
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2.5 shrink-0">
+          <button id="btn-banner-open-guide" class="btn-action-primary text-xs py-2 px-4">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Interactive Tour & Guide</span>
+          </button>
+          <button id="btn-dismiss-banner" class="w-8 h-8 rounded-full bg-white/80 hover:bg-white text-[#86868B] hover:text-[#1D1D1F] flex items-center justify-center transition border border-[#E5E5EA]" title="Dismiss">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- ========================================== -->
     <!-- TAB 1: SNAP & SCAN -->
@@ -746,8 +783,190 @@
 
   </main>
 
+  <!-- ======================================================== -->
+  <!-- MODAL: PROJECT PURPOSE, AUDIENCE & INTERACTIVE GUIDANCE   -->
+  <!-- ======================================================== -->
+  <div id="project-guide-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="glass-card max-w-3xl w-full max-h-[90vh] overflow-y-auto p-8 rounded-[28px] shadow-2xl relative bg-white/95">
+      
+      <!-- Close Button -->
+      <button id="btn-close-guide-modal" class="absolute top-6 right-6 w-9 h-9 rounded-full bg-[#F5F5F7] hover:bg-[#E5E5EA] text-[#515154] hover:text-[#1D1D1F] flex items-center justify-center transition border border-[#E5E5EA]">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="flex items-center space-x-3 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-[#D3E3FD] flex items-center justify-center text-[#0842A0] shadow-sm">
+          <i data-lucide="compass" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="text-xl font-bold text-[#1D1D1F]">LedgerLens Platform & Demo Guide</h2>
+          <p class="text-xs text-[#86868B]">Everything you need to know about who it's for, the problem it solves, and how to test it.</p>
+        </div>
+      </div>
+
+      <!-- Content Sections -->
+      <div class="space-y-6 text-xs text-[#515154]">
+
+        <!-- Section 1: Who it is for & Problem -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-[20px] bg-[#F8F9FA] border border-[#E5E5EA]">
+            <div class="flex items-center space-x-2 text-[#0B57D0] font-bold text-sm mb-1.5">
+              <i data-lucide="users" class="w-4 h-4"></i>
+              <span>Who Is It For?</span>
+            </div>
+            <p class="leading-relaxed">
+              • <strong>12+ Million Indian Kirana Store Owners</strong> tracking informal credit (<em>Udhaar</em>) on paper.<br>
+              • <strong>Family Bookkeepers & Younger Assistants</strong> helping elder shopkeepers digitize records.<br>
+              • <strong>Local Retail Accountants</strong> needing pre-reconciled ledgers with zero math errors.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-[20px] bg-[#FCE8E6]/60 border border-[#D93025]/30">
+            <div class="flex items-center space-x-2 text-[#D93025] font-bold text-sm mb-1.5">
+              <i data-lucide="alert-circle" class="w-4 h-4"></i>
+              <span>The Painful Problem</span>
+            </div>
+            <p class="leading-relaxed">
+              • Decades of credit history are trapped in handwritten paper notebooks (<em>Bahi-Khata</em>).<br>
+              • Retyping thousands of handwritten lines into apps is impossible and error-prone.<br>
+              • Merchants lose track of overdue debts, creating severe liquidity & cashflow crises.
+            </p>
+          </div>
+        </div>
+
+        <!-- Section 2: The 4-Step Solution -->
+        <div class="p-5 rounded-[22px] bg-white border border-[#E5E5EA] shadow-sm">
+          <h3 class="text-sm font-bold text-[#1D1D1F] mb-3 flex items-center">
+            <i data-lucide="zap" class="w-4 h-4 mr-2 text-[#188038]"></i> The 4-Step LedgerLens Workflow
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-[11.5px]">
+            <div class="p-3 rounded-xl bg-[#F8F9FA] border border-[#E5E5EA]">
+              <span class="w-5 h-5 rounded-full bg-[#0B57D0] text-white font-bold flex items-center justify-center text-[10px] mb-1.5">1</span>
+              <strong class="text-[#1D1D1F] block">Snap Notebook</strong>
+              <p class="text-[#86868B] mt-0.5">High-res photos in Kannada, Hindi, English, or mixed regional scripts.</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#F8F9FA] border border-[#E5E5EA]">
+              <span class="w-5 h-5 rounded-full bg-[#0B57D0] text-white font-bold flex items-center justify-center text-[10px] mb-1.5">2</span>
+              <strong class="text-[#1D1D1F] block">Read (Gemini 3.8)</strong>
+              <p class="text-[#86868B] mt-0.5">Extracts structured customer names, amounts, debits, credits, and spatial bounding boxes.</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#F8F9FA] border border-[#E5E5EA]">
+              <span class="w-5 h-5 rounded-full bg-[#188038] text-white font-bold flex items-center justify-center text-[10px] mb-1.5">3</span>
+              <strong class="text-[#1D1D1F] block">Verify (Python)</strong>
+              <p class="text-[#86868B] mt-0.5">Deterministic arithmetic engine checks running balances: &Sigma;Debits - &Sigma;Credits = Net Balance.</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#F8F9FA] border border-[#E5E5EA]">
+              <span class="w-5 h-5 rounded-full bg-[#188038] text-white font-bold flex items-center justify-center text-[10px] mb-1.5">4</span>
+              <strong class="text-[#1D1D1F] block">Act & Collect</strong>
+              <p class="text-[#86868B] mt-0.5">Rule-based delay scores + 1-click WhatsApp reminders with dynamic UPI QR codes (HITL).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: 3-Minute Live Judge Demo Cheat Sheet -->
+        <div class="p-5 rounded-[22px] bg-[#E8F0FE]/60 border border-[#D3E3FD]">
+          <h3 class="text-sm font-bold text-[#0842A0] mb-2 flex items-center">
+            <i data-lucide="play-circle" class="w-4 h-4 mr-2"></i> 3-Minute Judge Demo Cheat Sheet
+          </h3>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs text-[#515154]">
+            <li><strong>Step 1:</strong> On the home screen, click the preset <em>"Shree Balaji Stores (Synthetic 10-Row HD Ledger)"</em>.</li>
+            <li><strong>Step 2:</strong> Watch Gemini 3.8 extract all 10 entries with spatial bounding boxes. Hover over rows to see them highlight on the physical document!</li>
+            <li><strong>Step 3:</strong> Click <em>"Open Verification Audit"</em>. Point out how the Python engine proved exact zero mismatch against page totals.</li>
+            <li><strong>Step 4:</strong> Test the <em>"Rao & Sons"</em> preset to demonstrate the Python Verifier catching an intentional ₹1,000 human math mistake!</li>
+            <li><strong>Step 5:</strong> Jump to <em>"Khata & Dues"</em> to view the Aging schedule and simulate cashflow recovery.</li>
+            <li><strong>Step 6:</strong> Open <em>"Reminders & UPI"</em> to show a personalized Kannada/Hindi draft with a live BharatPe/UPI QR code!</li>
+          </ol>
+        </div>
+
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-[#E5E5EA] flex justify-end">
+        <button id="btn-guide-start-testing" class="btn-action-primary text-xs">
+          <span>Start Interactive Demo</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- FLOATING AI COPILOT CHATBOX (Google + Apple Siri Style) -->
+  <!-- ======================================================== -->
+  <!-- Floating Pill Trigger Button -->
+  <button id="chat-toggle-btn" class="fixed bottom-6 right-6 z-40 btn-action-primary shadow-xl px-5 py-3 text-xs flex items-center space-x-2 bg-gradient-to-r from-[#0B57D0] via-[#1A73E8] to-[#188038] hover:scale-105 transition-all">
+    <i data-lucide="sparkles" class="w-4 h-4 text-[#FBBC05] animate-pulse"></i>
+    <span class="font-bold">Ask LedgerLens AI</span>
+  </button>
+
+  <!-- Sliding Apple Frosted-Glass Chat Window -->
+  <div id="chat-drawer" class="fixed bottom-20 right-6 z-50 w-96 max-w-[calc(100vw-32px)] h-[560px] glass-card rounded-[28px] shadow-2xl flex flex-col overflow-hidden hidden border border-[#E5E5EA] bg-white/95">
+    
+    <!-- Chat Header -->
+    <div class="p-4 bg-white/90 border-b border-[#E5E5EA] flex items-center justify-between">
+      <div class="flex items-center space-x-2.5">
+        <div class="w-8 h-8 rounded-full bg-[#D3E3FD] flex items-center justify-center text-[#0842A0] shadow-sm">
+          <i data-lucide="bot" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-1.5">
+            <h3 class="text-xs font-bold text-[#1D1D1F]">LedgerLens Copilot</h3>
+            <span class="w-2 h-2 rounded-full bg-[#34A853] animate-pulse"></span>
+          </div>
+          <p class="text-[10px] text-[#86868B]">Trained on project architecture & hackathon specs</p>
+        </div>
+      </div>
+
+      <button id="btn-close-chat" class="w-7 h-7 rounded-full bg-[#F5F5F7] hover:bg-[#E5E5EA] text-[#86868B] hover:text-[#1D1D1F] flex items-center justify-center transition">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+
+    <!-- Suggested Question Chips -->
+    <div class="p-2.5 bg-[#F8F9FA] border-b border-[#E5E5EA] flex space-x-1.5 overflow-x-auto text-[11px] whitespace-nowrap">
+      <button class="chat-suggest-chip px-2.5 py-1 rounded-full bg-white border border-[#E5E5EA] hover:border-[#0B57D0] hover:text-[#0B57D0] transition font-medium text-[#515154]">
+        Who is this for?
+      </button>
+      <button class="chat-suggest-chip px-2.5 py-1 rounded-full bg-white border border-[#E5E5EA] hover:border-[#0B57D0] hover:text-[#0B57D0] transition font-medium text-[#515154]">
+        What problem does it solve?
+      </button>
+      <button class="chat-suggest-chip px-2.5 py-1 rounded-full bg-white border border-[#E5E5EA] hover:border-[#0B57D0] hover:text-[#0B57D0] transition font-medium text-[#515154]">
+        Why Python verification?
+      </button>
+      <button class="chat-suggest-chip px-2.5 py-1 rounded-full bg-white border border-[#E5E5EA] hover:border-[#0B57D0] hover:text-[#0B57D0] transition font-medium text-[#515154]">
+        How to demo in 3 min?
+      </button>
+    </div>
+
+    <!-- Chat Message History -->
+    <div id="chat-messages-container" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs">
+      <div class="flex items-start space-x-2">
+        <div class="w-6 h-6 rounded-full bg-[#D3E3FD] flex items-center justify-center text-[#0842A0] text-[10px] shrink-0 font-bold">AI</div>
+        <div class="bg-[#F8F9FA] border border-[#E5E5EA] p-3 rounded-[18px] rounded-tl-sm text-[#1D1D1F] max-w-[85%] leading-relaxed shadow-sm">
+          👋 <strong>Hello! I am LedgerLens Copilot.</strong><br><br>
+          I can explain anything about this project: who it's for, the 4-step architecture, why we use a deterministic Python verification engine, or how to run the live judge demo. Ask me a question or tap a chip above!
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Input Form -->
+    <div class="p-3 bg-white border-t border-[#E5E5EA]">
+      <form id="chat-form" class="flex items-center space-x-2">
+        <input type="text" id="chat-user-input" placeholder="Ask about LedgerLens architecture..." class="flex-1 bg-[#F5F5F7] border border-[#E5E5EA] rounded-full px-4 py-2 text-xs text-[#1D1D1F] focus:border-[#0B57D0] focus:outline-none focus:bg-white transition">
+        <button type="submit" id="btn-send-chat" class="w-8 h-8 rounded-full bg-[#0B57D0] hover:bg-[#1967D2] text-white flex items-center justify-center transition shrink-0 shadow-sm">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+        </button>
+      </form>
+    </div>
+
+  </div>
+
   <!-- Apple Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+  <div id="toast" class="fixed bottom-6 left-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="apple-toast">
       <i id="toast-icon" data-lucide="check-circle" class="w-4 h-4 text-[#34A853]"></i>
       <span id="toast-msg">Action completed</span>

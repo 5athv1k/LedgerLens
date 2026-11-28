@@ -5,6 +5,7 @@ import io
 from pathlib import Path
 from typing import Optional, List
 from pydantic import BaseModel
+from google.genai import types
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Body
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -369,6 +370,85 @@ def get_customer_reminder(
     )
     return draft.model_dump()
 
+class ChatMessage(BaseModel):
+    role: str
+    content: str
+
+class ChatRequest(BaseModel):
+    message: str
+    history: Optional[List[ChatMessage]] = []
+
+CHATBOT_SYSTEM_PROMPT = """You are the LedgerLens AI Copilot, the official interactive guide and intelligence assistant for the LedgerLens platform.
+
+Your purpose is to explain LedgerLens to visitors, judges, store owners, and accountants:
+1. WHAT IS LEDGERLENS?
+   - A multimodal financial intelligence system that photographs physical handwritten credit registers (Bahi-Khata / Udhaar Pothi) and turns them into audit-verified digital accounting records.
+2. WHO IS IT FOR?
+   - India's 12+ million small Kirana store owners, neighborhood merchants, accountants, and family bookkeepers who track informal credit (Udhaar) on paper.
+3. WHAT PROBLEM DOES IT SOLVE?
+   - Decades of credit history are locked in messy, handwritten paper notebooks. Merchants cannot transition to apps because retyping every line manually is impossible. They lose track of overdue debts, experience cashflow blockages, and often suffer unrecoverable bad loans.
+4. THE 4-STEP WORKFLOW:
+   - Step 1: SNAP - Photograph physical ledger in Kannada, Hindi, English, Marathi, or mixed scripts.
+   - Step 2: READ (Gemini 3.8/4 Multimodal) - Extracts structured names, dates, amounts, items, and flags ambiguous/smudged handwriting with bounding boxes.
+   - Step 3: VERIFY (Deterministic Python Engine) - Audits running totals and page balance: Calculated Net = Total Debits - Total Credits. Flags arithmetic discrepancies before anything is committed to books.
+   - Step 4: ACT - Dues dashboard, rule-based payment delay scoring (Aging 45% + Velocity 35% + Volume 20%), and culturally polite reminder drafts (Kannada, Hindi, English) with instant UPI QR codes.
+5. HUMAN-IN-THE-LOOP SAFETY BOUNDARY:
+   - Nothing is sent or committed automatically. The merchant must review flagged rows and explicitly click to send reminders or commit entries.
+6. HOW TO DEMO IT IN 3 MINUTES:
+   - Click 'Shree Balaji Stores' or 'Karnataka Kirana' preset under Instant Judging Demos.
+   - Notice the spatial bounding boxes light up on the document.
+   - Show the Python math check and the editable audit table.
+   - View the aging schedule chart and simulate cashflow recovery.
+   - Generate an instant WhatsApp reminder with a dynamic BharatPe/UPI QR code!
+
+Keep your tone helpful, polished, articulate, and friendly (embodying Google + Apple design spirit). Keep answers concise and highlight key bullet points."""
+
+@app.post("/api/chat")
+def chat_copilot(req: ChatRequest):
+    """
+    AI Chatbox endpoint providing instant project explanation and interactive guidance.
+    """
+    user_query = req.message.strip()
+    if not user_query:
+        raise HTTPException(status_code=400, detail="Message cannot be empty")
+
+    # If Gemini client is available, invoke Gemini 3.8 Flash
+    if extractor.client:
+        try:
+            # Build conversation context
+            conversation_text = ""
+            for msg in (req.history or [])[-4:]:
+                conversation_text += f"{msg.role.upper()}: {msg.content}\n"
+            conversation_text += f"USER: {user_query}\nASSISTANT:"
+
+            response = extractor.client.models.generate_content(
+                model=settings.PRIMARY_MODEL,
+                contents=conversation_text,
+                config=types.GenerateContentConfig(
+                    system_instruction=CHATBOT_SYSTEM_PROMPT,
+                    temperature=0.3,
+                )
+            )
+            if response.text:
+                return {"reply": response.text.strip()}
+        except Exception as e:
+            pass
+
+    # High-quality deterministic fallback response if offline
+    q_lower = user_query.lower()
+    if "who" in q_lower or "target" in q_lower or "audience" in q_lower:
+        reply = "👥 **Who LedgerLens is For:**\n\n• **Kirana & Small Grocery Shop Owners:** Over 12 million neighborhood stores across India managing daily customer 'Udhaar' (credit) on paper.\n• **Family Members & Shop Assistants:** Helping elder shopkeepers transition paper books into secure cloud records without manual retyping.\n• **Local Accountants:** Looking for pre-audited digital ledgers with exact mathematical reconciliation."
+    elif "problem" in q_lower or "why" in q_lower or "idea" in q_lower:
+        reply = "💡 **The Problem LedgerLens Solves:**\n\nSmall shopkeepers have years of informal customer credit trapped in physical paper notebooks (*Bahi-Khata*). Manually retyping thousands of handwritten lines is impossible.\n\nBecause handwriting is often smudged or written in regional scripts (**Kannada, Hindi**), ledger errors go unnoticed and overdue debts are forgotten, leading to severe merchant cashflow crises."
+    elif "how" in q_lower or "demo" in q_lower or "use" in q_lower:
+        reply = "🚀 **How to Use LedgerLens in 3 Simple Steps:**\n\n1. **Snap & Scan:** Upload a photo of your notebook page, or click any of our 3 Instant Judging Demos on the home screen.\n2. **Verify in the Audit Room:** Gemini extracts the rows, while our **deterministic Python engine checks the arithmetic** to flag any math mismatches.\n3. **Act & Recover Cashflow:** Check the Dues Dashboard for aging debt, and draft 1-click WhatsApp reminders with dynamic UPI QR codes in Kannada, Hindi, or English!"
+    elif "verify" in q_lower or "python" in q_lower or "math" in q_lower:
+        reply = "⚖️ **Why Deterministic Python Verification?**\n\nLarge language models can make arithmetic errors on dense columns. Accounting math demands 100% precision.\n\nOur architecture uses Gemini for **perception and transcription**, and hands the data to a deterministic Python engine that enforces $\\sum \\text{Debits} - \\sum \\text{Credits} = \\text{Closing Balance}$ before anything is saved!"
+    else:
+        reply = f"👋 **Hello! I'm LedgerLens Copilot.**\n\nLedgerLens digitizes handwritten Indian Kirana credit notebooks (*Bahi-Khata*) into structured, verified accounts using **Gemini 3.8 / 4 Multimodal** and a **Python arithmetic verification engine**.\n\nAsk me anything! For example:\n• *Who is this project built for?*\n• *What problem does it solve?*\n• *How does the Python math verifier work?*\n• *How do I run the 3-minute judge demo?*"
+
+    return {"reply": reply}
+
 @app.post("/api/reminder/approve")
 def approve_reminder(draft: ReminderDraft):
     """
@@ -416,6 +496,17 @@ settings.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 settings.STATIC_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=settings.UPLOAD_DIR), name="uploads")
 app.mount("/static", StaticFiles(directory=settings.STATIC_DIR), name="static")
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    fav_path = settings.STATIC_DIR / "favicon.svg"
+    if fav_path.exists():
+        return FileResponse(fav_path, media_type="image/svg+xml")
+    return Response(status_code=204)
+
+@app.get("/.well-known/appspecific/{path:path}", include_in_schema=False)
+def devtools_well_known(path: str):
+    return JSONResponse(content={})
 
 @app.get("/")
 def serve_home():

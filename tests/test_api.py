@@ -35,3 +35,10 @@ def test_export_csv():
     assert res.status_code == 200
     assert "text/csv" in res.headers["content-type"]
     assert "Date,Customer Name" in res.text
+
+def test_chat_copilot():
+    res = client.post("/api/chat", json={"message": "Who is this for?"})
+    assert res.status_code == 200
+    data = res.json()
+    assert "reply" in data
+    assert len(data["reply"]) > 20

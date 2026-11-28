@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initReminderControls();
   initHeaderControls();
   initAdvancedFeatures();
+  initProjectGuideAndChat();
 });
 
 // ==========================================
@@ -855,6 +856,158 @@ function initHeaderControls() {
   document.getElementById('btn-header-scan').addEventListener('click', () => {
     switchTab('tab-scan');
   });
+}
+
+// ==========================================
+// INTERACTIVE GUIDE & AI COPILOT CHATBOX
+// ==========================================
+function initProjectGuideAndChat() {
+  // Guide Modal controls
+  const guideModal = document.getElementById('project-guide-modal');
+  const btnOpenGuide = document.getElementById('btn-project-guide');
+  const btnBannerOpen = document.getElementById('btn-banner-open-guide');
+  const btnCloseGuide = document.getElementById('btn-close-guide-modal');
+  const btnStartTesting = document.getElementById('btn-guide-start-testing');
+  const banner = document.getElementById('welcome-guide-banner');
+  const btnDismissBanner = document.getElementById('btn-dismiss-banner');
+
+  function openGuide() {
+    if (guideModal) {
+      guideModal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+  }
+
+  function closeGuide() {
+    if (guideModal) {
+      guideModal.classList.add('hidden');
+    }
+  }
+
+  if (btnOpenGuide) btnOpenGuide.addEventListener('click', openGuide);
+  if (btnBannerOpen) btnBannerOpen.addEventListener('click', openGuide);
+  if (btnCloseGuide) btnCloseGuide.addEventListener('click', closeGuide);
+  if (btnStartTesting) {
+    btnStartTesting.addEventListener('click', () => {
+      closeGuide();
+      switchTab('tab-scan');
+    });
+  }
+  if (btnDismissBanner && banner) {
+    btnDismissBanner.addEventListener('click', () => {
+      banner.style.display = 'none';
+    });
+  }
+
+  // AI Copilot Chatbox controls
+  const chatToggleBtn = document.getElementById('chat-toggle-btn');
+  const chatDrawer = document.getElementById('chat-drawer');
+  const btnCloseChat = document.getElementById('btn-close-chat');
+  const chatForm = document.getElementById('chat-form');
+  const chatInput = document.getElementById('chat-user-input');
+  const chatContainer = document.getElementById('chat-messages-container');
+  const suggestChips = document.querySelectorAll('.chat-suggest-chip');
+  let chatHistory = [];
+
+  if (chatToggleBtn && chatDrawer) {
+    chatToggleBtn.addEventListener('click', () => {
+      chatDrawer.classList.toggle('hidden');
+      if (!chatDrawer.classList.contains('hidden')) {
+        chatInput.focus();
+        lucide.createIcons();
+      }
+    });
+  }
+
+  if (btnCloseChat && chatDrawer) {
+    btnCloseChat.addEventListener('click', () => {
+      chatDrawer.classList.add('hidden');
+    });
+  }
+
+  suggestChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chatInput.value = chip.textContent.trim();
+      sendChatMessage(chatInput.value);
+    });
+  });
+
+  if (chatForm) {
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      sendChatMessage(text);
+    });
+  }
+
+  async function sendChatMessage(query) {
+    chatInput.value = '';
+
+    // Append User Message
+    appendMessage('user', query);
+    chatHistory.push({ role: 'user', content: query });
+
+    // Loading indicator
+    const loadingId = 'loading-' + Date.now();
+    const loadingDiv = document.createElement('div');
+    loadingDiv.id = loadingId;
+    loadingDiv.className = 'flex items-start space-x-2 text-xs text-[#86868B] animate-pulse';
+    loadingDiv.innerHTML = `
+      <div class="w-6 h-6 rounded-full bg-[#D3E3FD] flex items-center justify-center text-[#0842A0] text-[10px] shrink-0 font-bold">AI</div>
+      <div class="bg-[#F8F9FA] p-2.5 rounded-[18px] text-[#515154]">Thinking...</div>
+    `;
+    chatContainer.appendChild(loadingDiv);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: query, history: chatHistory })
+      });
+      const data = await res.json();
+      const loadingEl = document.getElementById(loadingId);
+      if (loadingEl) loadingEl.remove();
+
+      appendMessage('assistant', data.reply);
+      chatHistory.push({ role: 'assistant', content: data.reply });
+    } catch (err) {
+      const loadingEl = document.getElementById(loadingId);
+      if (loadingEl) loadingEl.remove();
+      appendMessage('assistant', '⚠️ Sorry, I encountered an issue connecting to Gemini. Please try again!');
+    }
+  }
+
+  function appendMessage(role, text) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `flex items-start space-x-2 text-xs ${role === 'user' ? 'justify-end' : ''}`;
+
+    let formattedText = text
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em>$1</em>')
+      .replace(/\n\n/g, '<br><br>')
+      .replace(/\n• /g, '<br>&bull; ')
+      .replace(/\n/g, '<br>');
+
+    if (role === 'user') {
+      msgDiv.innerHTML = `
+        <div class="bg-[#0B57D0] text-white p-3 rounded-[18px] rounded-tr-sm max-w-[85%] leading-relaxed shadow-sm">
+          ${formattedText}
+        </div>
+      `;
+    } else {
+      msgDiv.innerHTML = `
+        <div class="w-6 h-6 rounded-full bg-[#D3E3FD] flex items-center justify-center text-[#0842A0] text-[10px] shrink-0 font-bold">AI</div>
+        <div class="bg-[#F8F9FA] border border-[#E5E5EA] p-3 rounded-[18px] rounded-tl-sm text-[#1D1D1F] max-w-[85%] leading-relaxed shadow-sm">
+          ${formattedText}
+        </div>
+      `;
+    }
+
+    chatContainer.appendChild(msgDiv);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+  }
 }
 
 function showToast(message, type = 'success') {
