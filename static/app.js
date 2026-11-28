@@ -1,8 +1,9 @@
-// LedgerLens Frontend Client Application — Google Store Design System Edition
+// LedgerLens — Hybrid Google Store + Apple HIG Architecture
 let currentScanData = null;
 let currentAgingChart = null;
 let currentSelectedLanguage = 'English';
 let currentSelectedTone = 'Polite & Friendly';
+let allCustomersCache = [];
 
 document.addEventListener('DOMContentLoaded', () => {
   initTabs();
@@ -11,13 +12,14 @@ document.addEventListener('DOMContentLoaded', () => {
   initDashboard();
   initReminderControls();
   initHeaderControls();
+  initAdvancedFeatures();
 });
 
 // ==========================================
-// TABS NAVIGATION (Google Store Pill Bar)
+// TABS NAVIGATION (Apple Segmented Bar)
 // ==========================================
 function initTabs() {
-  const tabButtons = document.querySelectorAll('.nav-pill');
+  const tabButtons = document.querySelectorAll('.segmented-pill');
   const tabContents = document.querySelectorAll('.tab-content');
 
   tabButtons.forEach(btn => {
@@ -46,7 +48,7 @@ function switchTab(tabId) {
 }
 
 // ==========================================
-// SCAN & EXTRACTION CONTROLS
+// SCAN & SPATIAL EXTRACTION CONTROLS
 // ==========================================
 function initScanControls() {
   const dropZone = document.getElementById('drop-zone');
@@ -60,16 +62,16 @@ function initScanControls() {
 
   dropZone.addEventListener('dragover', (e) => {
     e.preventDefault();
-    dropZone.classList.add('border-[#0B57D0]', 'bg-[#E8F0FE]');
+    dropZone.classList.add('border-[#0B57D0]', 'bg-[#E8F0FE]/50');
   });
 
   dropZone.addEventListener('dragleave', () => {
-    dropZone.classList.remove('border-[#0B57D0]', 'bg-[#E8F0FE]');
+    dropZone.classList.remove('border-[#0B57D0]', 'bg-[#E8F0FE]/50');
   });
 
   dropZone.addEventListener('drop', (e) => {
     e.preventDefault();
-    dropZone.classList.remove('border-[#0B57D0]', 'bg-[#E8F0FE]');
+    dropZone.classList.remove('border-[#0B57D0]', 'bg-[#E8F0FE]/50');
     if (e.dataTransfer.files.length > 0) {
       handleFileSelected(e.dataTransfer.files[0]);
     }
@@ -105,7 +107,6 @@ function initScanControls() {
       processBtn.disabled = false;
 
       showPreviewImage(`/static/samples/${sampleId}.jpg`);
-      // Auto run scan on preset click
       runExtraction(null, sampleId);
     });
   });
@@ -125,10 +126,12 @@ function initScanControls() {
 
 function showPreviewImage(src) {
   const placeholder = document.getElementById('image-placeholder');
+  const wrapper = document.getElementById('image-canvas-wrapper');
   const img = document.getElementById('document-preview-img');
+  
   placeholder.classList.add('hidden');
+  wrapper.classList.remove('hidden');
   img.src = src;
-  img.classList.remove('hidden');
 }
 
 async function runExtraction(file, sampleId) {
@@ -144,10 +147,10 @@ async function runExtraction(file, sampleId) {
   processBtn.disabled = true;
 
   streamContainer.innerHTML = `
-    <div class="p-5 rounded-[20px] bg-[#FFFFFF] border border-[#DADCE0] text-xs space-y-2 animate-pulse">
-      <div class="h-4 bg-[#E8EAED] rounded-full w-3/4"></div>
-      <div class="h-3 bg-[#E8EAED] rounded-full w-1/2"></div>
-      <div class="h-3 bg-[#E8EAED] rounded-full w-5/6"></div>
+    <div class="p-5 rounded-[20px] bg-white border border-[#E5E5EA] text-xs space-y-2 animate-pulse shadow-sm">
+      <div class="h-4 bg-[#E5E5EA] rounded-full w-3/4"></div>
+      <div class="h-3 bg-[#E5E5EA] rounded-full w-1/2"></div>
+      <div class="h-3 bg-[#E5E5EA] rounded-full w-5/6"></div>
       <p class="text-[12px] text-[#0B57D0] mt-2 font-medium">Multilingual OCR + Bounding Box extraction in progress...</p>
     </div>
   `;
@@ -178,6 +181,7 @@ async function runExtraction(file, sampleId) {
     statusPill.className = 'text-xs px-3 py-1 rounded-full bg-[#E6F4EA] text-[#188038] font-bold border border-[#34A853]/30';
 
     renderExtractionStream(data);
+    renderSpatialBoundingBoxes(data);
     loadAuditRoom(data);
 
     jumpBox.classList.remove('hidden');
@@ -196,7 +200,7 @@ async function runExtraction(file, sampleId) {
   } catch (err) {
     laser.classList.add('hidden');
     statusPill.textContent = 'Extraction Error';
-    statusPill.className = 'text-xs px-3 py-1 rounded-full bg-[#FCE8E6] text-[#D93025] font-bold border border-[#D93025]/30';
+    statusPill.className = 'text-xs px-3 py-1 rounded-full bg-[#FCE8E6] text-[#D93025] font-bold';
     streamContainer.innerHTML = `
       <div class="p-4 rounded-[16px] bg-[#FCE8E6] border border-[#D93025]/40 text-xs text-[#D93025]">
         <strong>Extraction Error:</strong> ${err.message}
@@ -219,30 +223,79 @@ function renderExtractionStream(data) {
   data.extraction.entries.forEach(entry => {
     const isDebit = entry.transaction_type === 'DEBIT';
     const card = document.createElement('div');
-    card.className = 'p-3.5 rounded-[16px] bg-[#FFFFFF] border border-[#DADCE0] text-xs hover:border-[#0B57D0] transition space-y-1 shadow-sm';
+    card.className = 'p-3.5 rounded-[18px] bg-white border border-[#E5E5EA] text-xs hover:border-[#0B57D0] transition space-y-1 shadow-sm cursor-pointer entry-stream-card';
+    card.dataset.row = entry.row_number;
 
     const confPct = Math.round((entry.confidence || 0.95) * 100);
     const confClass = confPct >= 85 ? 'text-[#188038] bg-[#E6F4EA]' : (confPct >= 70 ? 'text-[#B06000] bg-[#FEF7E0]' : 'text-[#D93025] bg-[#FCE8E6]');
 
     card.innerHTML = `
       <div class="flex items-center justify-between">
-        <span class="font-bold text-[#191C1D]">#${entry.row_number} &bull; ${entry.customer_name}</span>
+        <span class="font-bold text-[#1D1D1F]">#${entry.row_number} &bull; ${entry.customer_name}</span>
         <span class="font-bold font-mono ${isDebit ? 'text-[#D93025]' : 'text-[#188038]'}">
           ${isDebit ? '₹' + entry.amount.toLocaleString() : '+ ₹' + entry.amount.toLocaleString()}
         </span>
       </div>
-      <div class="text-[12px] text-[#5F6368] flex items-center justify-between">
+      <div class="text-[12px] text-[#86868B] flex items-center justify-between">
         <span class="truncate max-w-[200px]">${entry.description || 'Goods'}</span>
         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${confClass}">${confPct}% OCR</span>
       </div>
-      ${entry.customer_name_original ? `<div class="text-[11px] text-[#5F6368] font-sans">Original: ${entry.customer_name_original}</div>` : ''}
+      ${entry.customer_name_original ? `<div class="text-[11px] text-[#86868B] font-sans">Original: ${entry.customer_name_original}</div>` : ''}
       ${entry.uncertain_flags && entry.uncertain_flags.length ? `
         <div class="text-[11px] text-[#B06000] bg-[#FEF7E0] p-2 rounded-lg border border-[#F9AB00]/30">
           ⚠️ ${entry.uncertain_flags.join(', ')}
         </div>
       ` : ''}
     `;
+
+    card.addEventListener('mouseenter', () => highlightBoundingBox(entry.row_number));
+    card.addEventListener('mouseleave', () => unhighlightBoundingBoxes());
+
     container.appendChild(card);
+  });
+}
+
+// Spatial Grounding: Bounding Box SVG Rendering
+function renderSpatialBoundingBoxes(data) {
+  const svg = document.getElementById('bbox-overlay-svg');
+  svg.innerHTML = '';
+  svg.setAttribute('viewBox', '0 0 1000 1000');
+  svg.setAttribute('preserveAspectRatio', 'none');
+
+  data.extraction.entries.forEach(entry => {
+    if (entry.bounding_box && entry.bounding_box.length === 4) {
+      const [ymin, xmin, ymax, xmax] = entry.bounding_box;
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('x', xmin);
+      rect.setAttribute('y', ymin);
+      rect.setAttribute('width', Math.max(20, xmax - xmin));
+      rect.setAttribute('height', Math.max(15, ymax - ymin));
+      rect.setAttribute('fill', 'rgba(11, 87, 208, 0.12)');
+      rect.setAttribute('stroke', '#0B57D0');
+      rect.setAttribute('stroke-width', '2');
+      rect.setAttribute('rx', '4');
+      rect.setAttribute('id', `bbox-rect-${entry.row_number}`);
+      rect.classList.add('transition-all');
+      svg.appendChild(rect);
+    }
+  });
+}
+
+function highlightBoundingBox(rowNum) {
+  const rect = document.getElementById(`bbox-rect-${rowNum}`);
+  if (rect) {
+    rect.setAttribute('fill', 'rgba(52, 168, 83, 0.3)');
+    rect.setAttribute('stroke', '#188038');
+    rect.setAttribute('stroke-width', '4');
+  }
+}
+
+function unhighlightBoundingBoxes() {
+  const rects = document.querySelectorAll('#bbox-overlay-svg rect');
+  rects.forEach(r => {
+    r.setAttribute('fill', 'rgba(11, 87, 208, 0.12)');
+    r.setAttribute('stroke', '#0B57D0');
+    r.setAttribute('stroke-width', '2');
   });
 }
 
@@ -294,25 +347,25 @@ function loadAuditRoom(data) {
 
   if (verif.issues.length === 0) {
     issuesContainer.innerHTML = `
-      <div class="p-4 rounded-[20px] bg-[#E6F4EA] border border-[#34A853]/30 text-xs text-[#137333] flex items-center justify-between">
+      <div class="p-4 rounded-[20px] bg-[#E6F4EA] border border-[#34A853]/30 text-xs text-[#137333] flex items-center justify-between shadow-sm">
         <span class="flex items-center">
           <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 text-[#188038]"></i>
           <strong>Zero Arithmetic Inconsistencies:</strong> Python engine confirmed page totals match calculated sums.
         </span>
-        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFFFFF] text-[#188038]">Verified</span>
+        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-[#188038]">Verified</span>
       </div>
     `;
   } else {
     verif.issues.forEach(iss => {
       const isCrit = iss.severity === 'CRITICAL';
       const box = document.createElement('div');
-      box.className = `p-4 rounded-[20px] text-xs flex items-start justify-between ${isCrit ? 'bg-[#FCE8E6] border border-[#D93025]/40 text-[#C5221F]' : 'bg-[#FEF7E0] border border-[#F9AB00]/40 text-[#B06000]'}`;
+      box.className = `p-4 rounded-[20px] text-xs flex items-start justify-between shadow-sm ${isCrit ? 'bg-[#FCE8E6] border border-[#D93025]/40 text-[#C5221F]' : 'bg-[#FEF7E0] border border-[#F9AB00]/40 text-[#B06000]'}`;
       box.innerHTML = `
         <div class="flex items-start space-x-2.5">
           <i data-lucide="${isCrit ? 'alert-octagon' : 'alert-triangle'}" class="w-4 h-4 shrink-0 mt-0.5 ${isCrit ? 'text-[#D93025]' : 'text-[#B06000]'}"></i>
           <div>
             <div class="font-bold">${iss.message}</div>
-            ${iss.suggested_fix ? `<div class="text-[12px] text-[#5F6368] mt-0.5">Tip: ${iss.suggested_fix}</div>` : ''}
+            ${iss.suggested_fix ? `<div class="text-[12px] text-[#86868B] mt-0.5">Tip: ${iss.suggested_fix}</div>` : ''}
           </div>
         </div>
         <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full ${isCrit ? 'bg-[#D93025] text-white' : 'bg-[#F9AB00] text-white'}">
@@ -329,22 +382,23 @@ function loadAuditRoom(data) {
 
   extraction.entries.forEach((entry, idx) => {
     const tr = document.createElement('tr');
-    tr.className = 'hover:bg-[#F8F9FA] transition group';
+    tr.className = 'hover:bg-[#F8F9FA] transition group cursor-pointer';
     tr.dataset.index = idx;
+    tr.dataset.row = entry.row_number;
 
     const isDebit = entry.transaction_type === 'DEBIT';
     const confPct = Math.round((entry.confidence || 0.95) * 100);
 
     tr.innerHTML = `
-      <td class="py-3 px-3 text-[#5F6368] font-mono">${entry.row_number}</td>
-      <td class="py-3 px-3 font-sans text-[#191C1D]" contenteditable="true" data-field="date">${entry.date}</td>
+      <td class="py-3 px-3 text-[#86868B] font-mono">${entry.row_number}</td>
+      <td class="py-3 px-3 font-sans text-[#1D1D1F]" contenteditable="true" data-field="date">${entry.date}</td>
       <td class="py-3 px-3">
-        <div class="font-sans font-bold text-[#191C1D]" contenteditable="true" data-field="customer_name">${entry.customer_name}</div>
-        ${entry.customer_name_original ? `<div class="text-[11px] text-[#5F6368] font-sans" contenteditable="true" data-field="customer_name_original">${entry.customer_name_original}</div>` : ''}
+        <div class="font-sans font-bold text-[#1D1D1F]" contenteditable="true" data-field="customer_name">${entry.customer_name}</div>
+        ${entry.customer_name_original ? `<div class="text-[11px] text-[#86868B] font-sans" contenteditable="true" data-field="customer_name_original">${entry.customer_name_original}</div>` : ''}
       </td>
-      <td class="py-3 px-3 font-sans text-[#444746]" contenteditable="true" data-field="description">${entry.description || ''}</td>
+      <td class="py-3 px-3 font-sans text-[#515154]" contenteditable="true" data-field="description">${entry.description || ''}</td>
       <td class="py-3 px-3">
-        <select class="bg-[#FFFFFF] border border-[#DADCE0] rounded-full px-2 py-1 text-[11px] font-sans font-bold ${isDebit ? 'text-[#D93025]' : 'text-[#188038]'}" data-field="transaction_type">
+        <select class="bg-white border border-[#E5E5EA] rounded-full px-2 py-1 text-[11px] font-sans font-bold ${isDebit ? 'text-[#D93025]' : 'text-[#188038]'}" data-field="transaction_type">
           <option value="DEBIT" ${isDebit ? 'selected' : ''}>DEBIT (Udhaar)</option>
           <option value="CREDIT" ${!isDebit ? 'selected' : ''}>CREDIT (Jama)</option>
         </select>
@@ -352,7 +406,7 @@ function loadAuditRoom(data) {
       <td class="py-3 px-3 text-right font-mono font-bold ${isDebit ? 'text-[#D93025]' : 'text-[#188038]'}" contenteditable="true" data-field="amount">
         ${entry.amount}
       </td>
-      <td class="py-3 px-3 text-right font-mono text-[#5F6368]" contenteditable="true" data-field="stated_running_balance">
+      <td class="py-3 px-3 text-right font-mono text-[#86868B]" contenteditable="true" data-field="stated_running_balance">
         ${entry.stated_running_balance !== null && entry.stated_running_balance !== undefined ? entry.stated_running_balance : '-'}
       </td>
       <td class="py-3 px-3 text-center">
@@ -361,11 +415,15 @@ function loadAuditRoom(data) {
         </span>
       </td>
       <td class="py-3 px-3 text-center">
-        <button class="btn-check-row text-[#BDC1C6] hover:text-[#188038] transition" title="Mark line reviewed">
+        <button class="btn-check-row text-[#C7C7CC] hover:text-[#188038] transition" title="Mark line reviewed">
           <i data-lucide="check" class="w-4 h-4"></i>
         </button>
       </td>
     `;
+
+    tr.addEventListener('mouseenter', () => highlightBoundingBox(entry.row_number));
+    tr.addEventListener('mouseleave', () => unhighlightBoundingBoxes());
+
     tbody.appendChild(tr);
   });
 
@@ -401,7 +459,7 @@ function attachTableInlineEditListeners() {
     const checkBtn = tr.querySelector('.btn-check-row');
     if (checkBtn) {
       checkBtn.addEventListener('click', () => {
-        tr.classList.toggle('bg-[#E6F4EA]/50');
+        tr.classList.toggle('bg-[#E6F4EA]/40');
         checkBtn.classList.toggle('text-[#188038]');
         showToast(`Row #${currentScanData.extraction.entries[idx].row_number} verified by merchant`);
       });
@@ -480,9 +538,11 @@ async function loadDashboardData() {
     const res = await fetch('/api/dashboard');
     if (!res.ok) throw new Error('Failed to load dashboard');
     const data = await res.json();
+    allCustomersCache = data.customers || [];
 
     // Metrics
-    document.getElementById('dash-total-udhaar').textContent = `₹${data.metrics.total_outstanding_udhaar.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+    const totalUdhaar = data.metrics.total_outstanding_udhaar;
+    document.getElementById('dash-total-udhaar').textContent = `₹${totalUdhaar.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
     document.getElementById('dash-total-credit').textContent = `₹${data.metrics.total_credit_all.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
     document.getElementById('dash-high-risk-count').textContent = data.metrics.high_risk_count;
     document.getElementById('dash-active-debtors').textContent = data.metrics.active_debtors;
@@ -494,8 +554,9 @@ async function loadDashboardData() {
     document.getElementById('count-high-risk').textContent = data.metrics.high_risk_count;
 
     renderAgingChart(data.metrics.aging_buckets);
-    renderCustomersTable(data.customers);
-    populateReminderCustomerDropdown(data.customers);
+    renderCustomersTable(allCustomersCache);
+    populateReminderCustomerDropdown(allCustomersCache);
+    updateCashflowSimulator(totalUdhaar);
   } catch (err) {
     console.error('Dashboard load error:', err);
   }
@@ -512,7 +573,6 @@ function renderAgingChart(agingBuckets) {
   const labels = Object.keys(agingBuckets || {});
   const values = Object.values(agingBuckets || {});
 
-  // Google Store Color Palette: Google Blue, Green, Yellow, Red
   currentAgingChart = new Chart(ctx, {
     type: 'bar',
     data: {
@@ -521,10 +581,10 @@ function renderAgingChart(agingBuckets) {
         label: 'Outstanding Udhaar (₹)',
         data: values,
         backgroundColor: [
-          '#34A853', // Google Green (0-14d)
-          '#4285F4', // Google Blue (15-30d)
-          '#FBBC05', // Google Yellow (31-60d)
-          '#EA4335'  // Google Red (60+d)
+          '#34A853', // Green
+          '#4285F4', // Blue
+          '#FBBC05', // Yellow
+          '#EA4335'  // Red
         ],
         borderRadius: 12,
         borderWidth: 0
@@ -538,12 +598,12 @@ function renderAgingChart(agingBuckets) {
       },
       scales: {
         y: {
-          grid: { color: 'rgba(0, 0, 0, 0.05)' },
-          ticks: { color: '#5F6368', font: { family: 'Google Sans Text' } }
+          grid: { color: 'rgba(0, 0, 0, 0.04)' },
+          ticks: { color: '#86868B', font: { family: 'JetBrains Mono' } }
         },
         x: {
           grid: { display: false },
-          ticks: { color: '#5F6368', font: { family: 'Google Sans Text' } }
+          ticks: { color: '#86868B' }
         }
       }
     }
@@ -555,7 +615,7 @@ function renderCustomersTable(customers) {
   tbody.innerHTML = '';
 
   if (!customers || customers.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="9" class="text-center py-6 text-[#5F6368]">No customer records in database yet.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="9" class="text-center py-6 text-[#86868B]">No matching customer records found.</td></tr>';
     return;
   }
 
@@ -570,16 +630,16 @@ function renderCustomersTable(customers) {
         '<span class="px-2.5 py-0.5 rounded-full text-[10px] bg-[#E6F4EA] text-[#188038] font-bold">LOW</span>');
 
     tr.innerHTML = `
-      <td class="py-3 px-3 font-sans font-bold text-[#191C1D]">${cust.customer_name}</td>
-      <td class="py-3 px-3 text-[#5F6368] font-sans">${cust.phone_number || '-'}</td>
+      <td class="py-3 px-3 font-sans font-bold text-[#1D1D1F]">${cust.customer_name}</td>
+      <td class="py-3 px-3 text-[#86868B] font-sans">${cust.phone_number || '-'}</td>
       <td class="py-3 px-3 text-right font-mono text-[#D93025]">₹${cust.total_debit.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
       <td class="py-3 px-3 text-right font-mono text-[#188038]">₹${cust.total_credit.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
-      <td class="py-3 px-3 text-right font-mono font-bold text-[#191C1D]">₹${cust.net_due.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
-      <td class="py-3 px-3 text-center text-[#5F6368] font-mono">${cust.days_overdue} d</td>
-      <td class="py-3 px-3 text-center font-bold text-[#191C1D]">${cust.risk_score}/100</td>
+      <td class="py-3 px-3 text-right font-mono font-bold text-[#1D1D1F]">₹${cust.net_due.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+      <td class="py-3 px-3 text-center text-[#86868B] font-mono">${cust.days_overdue} d</td>
+      <td class="py-3 px-3 text-center font-bold text-[#1D1D1F]">${cust.risk_score}/100</td>
       <td class="py-3 px-3 text-center">${riskBadge}</td>
       <td class="py-3 px-3 text-center">
-        <button class="btn-prep-reminder btn-google-outlined text-[11px] py-1 px-3" data-customer="${cust.customer_name}">
+        <button class="btn-prep-reminder btn-action-secondary text-[11px] py-1 px-3" data-customer="${cust.customer_name}">
           Draft &rarr;
         </button>
       </td>
@@ -606,8 +666,25 @@ function populateReminderCustomerDropdown(customers) {
   });
 }
 
+// Cashflow Simulator
+function updateCashflowSimulator(totalUdhaar) {
+  const slider = document.getElementById('recovery-slider');
+  const sliderValLabel = document.getElementById('recovery-slider-val');
+  const cashDisplay = document.getElementById('simulated-recovery-cash');
+
+  function calculate() {
+    const pct = parseInt(slider.value, 10);
+    sliderValLabel.textContent = `${pct}%`;
+    const recovered = (totalUdhaar || 0) * (pct / 100);
+    cashDisplay.textContent = `₹${recovered.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+  }
+
+  slider.addEventListener('input', calculate);
+  calculate();
+}
+
 // ==========================================
-// SMART MULTILINGUAL REMINDERS
+// SMART MULTILINGUAL REMINDERS & DYNAMIC UPI
 // ==========================================
 function initReminderControls() {
   const custSelect = document.getElementById('reminder-customer-select');
@@ -620,11 +697,11 @@ function initReminderControls() {
     btn.addEventListener('click', () => {
       langBtns.forEach(b => {
         b.classList.remove('active', 'border-[#0B57D0]', 'bg-[#E8F0FE]', 'text-[#0842A0]');
-        b.classList.add('border-[#DADCE0]', 'bg-[#FFFFFF]', 'text-[#444746]');
+        b.classList.add('border-[#E5E5EA]', 'bg-white', 'text-[#515154]');
       });
 
       btn.classList.add('active', 'border-[#0B57D0]', 'bg-[#E8F0FE]', 'text-[#0842A0]');
-      btn.classList.remove('border-[#DADCE0]', 'bg-[#FFFFFF]', 'text-[#444746]');
+      btn.classList.remove('border-[#E5E5EA]', 'bg-white', 'text-[#515154]');
 
       currentSelectedLanguage = btn.dataset.lang;
       document.getElementById('draft-lang-pill').textContent = currentSelectedLanguage;
@@ -700,8 +777,69 @@ async function fetchReminderDraft() {
 
     const waBtn = document.getElementById('btn-send-whatsapp');
     waBtn.href = draft.whatsapp_url;
+
+    // Generate Dynamic BharatPe/Paytm UPI QR Code for exact due balance
+    const upiUri = `upi://pay?pa=manjunatha.kirana@okaxis&pn=Sri%20Manjunatha%20Kirana&am=${draft.net_due}&cu=INR`;
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(upiUri)}`;
+    document.getElementById('upi-qr-image').src = qrUrl;
   } catch (err) {
     console.error('Error drafting reminder:', err);
+  }
+}
+
+// ==========================================
+// ADVANCED FEATURES: VOICE READOUT & SEARCH
+// ==========================================
+function initAdvancedFeatures() {
+  // Voice Speech Accessibility
+  const voiceBtn = document.getElementById('btn-audio-summary');
+  const voiceLabel = document.getElementById('audio-btn-label');
+
+  voiceBtn.addEventListener('click', () => {
+    if (!('speechSynthesis' in window)) {
+      showToast('Speech audio not supported in this browser', 'error');
+      return;
+    }
+
+    if (window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      voiceLabel.textContent = 'Voice Summary';
+      return;
+    }
+
+    const totalUdhaar = document.getElementById('dash-total-udhaar').textContent;
+    const activeDebtors = document.getElementById('dash-active-debtors').textContent;
+    const highRisk = document.getElementById('dash-high-risk-count').textContent;
+
+    const speechText = `Namaste! LedgerLens Khata Summary. Total outstanding udhaar is ${totalUdhaar} across ${activeDebtors} active accounts. ${highRisk} accounts are categorized as high risk requiring follow up.`;
+    
+    const utterance = new SpeechSynthesisUtterance(speechText);
+    utterance.rate = 1.0;
+    utterance.pitch = 1.0;
+
+    utterance.onstart = () => {
+      voiceLabel.textContent = 'Speaking...';
+    };
+    utterance.onend = () => {
+      voiceLabel.textContent = 'Voice Summary';
+    };
+
+    window.speechSynthesis.speak(utterance);
+    showToast('Playing voice khata summary');
+  });
+
+  // Customer Registry Instant Search Filter
+  const searchInput = document.getElementById('customer-search-input');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.toLowerCase().trim();
+      const filtered = allCustomersCache.filter(c => 
+        c.customer_name.toLowerCase().includes(q) || 
+        (c.phone_number && c.phone_number.includes(q)) ||
+        c.risk_level.toLowerCase().includes(q)
+      );
+      renderCustomersTable(filtered);
+    });
   }
 }
 

@@ -1,169 +1,190 @@
-/* Google Store Design System Tokens & Base Styles */
+/* ==============================================================================
+   LedgerLens — Hybrid Google Store & Apple Human Interface Design System
+   Google Store clarity & bold palette + Apple Cupertino frosted glass & typography
+   ============================================================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-  /* Google Store Palette */
-  --bg-page: #F9F9F9;
-  --bg-surface: #FFFFFF;
-  --bg-surface-accent: #D3E3FD;
-  --bg-surface-active: #E8F0FE;
+  /* Apple Cupertino Neutrals + Frosted Glass */
+  --apple-bg: #F5F5F7;
+  --apple-card-bg: rgba(255, 255, 255, 0.82);
+  --apple-card-border: rgba(0, 0, 0, 0.08);
+  --apple-card-inner-glow: inset 0 1px 0.5px rgba(255, 255, 255, 0.95);
+  --apple-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --apple-shadow-md: 0 12px 32px -4px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+  --apple-shadow-lg: 0 20px 48px -8px rgba(0, 0, 0, 0.12);
 
-  --text-primary: #191C1D;
-  --text-secondary: #444746;
-  --text-muted: #5F6368;
-  --text-light: #E1E3E4;
-
+  /* Google Store Palette Tokens */
   --google-blue: #0B57D0;
   --google-blue-hover: #1967D2;
-  --google-blue-dark: #0842A0;
-  --google-blue-light: #D3E3FD;
-  --google-blue-soft: #8AB4F8;
-
+  --google-blue-surface: #D3E3FD;
+  --google-blue-tint: #E8F0FE;
   --google-green: #188038;
   --google-green-accent: #34A853;
-  --google-green-light: #E6F4EA;
-
+  --google-green-surface: #E6F4EA;
   --google-red: #D93025;
-  --google-red-light: #FCE8E6;
-
+  --google-red-surface: #FCE8E6;
   --google-yellow: #F9AB00;
-  --google-yellow-light: #FEF7E0;
+  --google-yellow-surface: #FEF7E0;
 
-  --border-color: #DADCE0;
-  --border-chip: #80868B;
-  --border-focus: #1A73E8;
+  --text-primary: #1D1D1F;
+  --text-secondary: #515154;
+  --text-tertiary: #86868B;
+  --border-subtle: #E5E5EA;
 
   /* Shapes */
-  --radius-sm: 20px;
-  --radius-md: 28px;
+  --radius-sm: 18px;
+  --radius-md: 24px;
   --radius-lg: 32px;
-  --radius-full: 100px;
+  --radius-pill: 9999px;
 
-  /* Typography */
-  --font-display: 'Google Sans', 'Google Sans Text', sans-serif;
-  --font-text: 'Google Sans Text', 'Google Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-
-  /* Transitions */
-  --transition-fast: 0.08s ease-out;
-  --transition-base: 0.2s ease-in-out;
+  /* Apple & Google Typefaces */
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Google Sans", "Google Sans Text", sans-serif;
+  --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
 }
 
 body {
-  background-color: var(--bg-page);
+  background-color: var(--apple-bg);
   color: var(--text-primary);
-  font-family: var(--font-text);
+  font-family: var(--font-family);
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, .font-google-sans {
-  font-family: var(--font-display);
+/* Apple Frosted Glass Card */
+.glass-card {
+  background: var(--apple-card-bg);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid var(--apple-card-border);
+  box-shadow: var(--apple-card-inner-glow), var(--apple-shadow-sm);
+  border-radius: var(--radius-md);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
 }
 
-/* Google Store Pill Button Styles */
-.btn-google-primary {
-  background-color: var(--google-blue);
-  color: #FFFFFF;
-  border-radius: var(--radius-full);
+.glass-card:hover {
+  box-shadow: var(--apple-card-inner-glow), var(--apple-shadow-md);
+}
+
+.glass-card-sm {
+  background: var(--apple-card-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--apple-card-border);
+  box-shadow: var(--apple-card-inner-glow), var(--apple-shadow-sm);
+  border-radius: var(--radius-sm);
+}
+
+/* Apple Segmented Pill Navigation */
+.apple-segmented-bar {
+  background: rgba(229, 229, 234, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  gap: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.segmented-pill {
+  padding: 8px 20px;
+  font-size: 13px;
   font-weight: 500;
-  font-size: 14px;
-  padding: 10px 24px;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.segmented-pill:hover {
+  color: var(--text-primary);
+}
+
+.segmented-pill.active {
+  background: #FFFFFF;
+  color: var(--google-blue);
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Google Store + Apple Tactile Buttons */
+.btn-action-primary {
+  background: linear-gradient(180deg, #1A73E8 0%, #0B57D0 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  font-size: 13.5px;
+  padding: 10px 22px;
   border: none;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: background-color var(--transition-base), box-shadow var(--transition-base);
+  box-shadow: 0 2px 6px rgba(11, 87, 208, 0.25), inset 0 1px 0.5px rgba(255, 255, 255, 0.35);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.btn-google-primary:hover {
-  background-color: var(--google-blue-hover);
-  box-shadow: 0 1px 3px 1px rgba(60, 64, 67, 0.15), 0 1px 2px 0 rgba(60, 64, 67, 0.3);
+.btn-action-primary:hover {
+  background: linear-gradient(180deg, #2A7DF0 0%, #1060DE 100%);
+  box-shadow: 0 4px 12px rgba(11, 87, 208, 0.35);
+  transform: translateY(-0.5px);
 }
 
-.btn-google-primary:active {
-  background-color: var(--google-blue-dark);
+.btn-action-primary:active {
+  transform: scale(0.98);
 }
 
-.btn-google-primary:disabled {
-  background-color: #E1E3E4;
-  color: #80868B;
-  cursor: not-allowed;
+.btn-action-primary:disabled {
+  background: #E5E5EA;
+  color: #A1A1A6;
   box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
 }
 
-.btn-google-outlined {
-  background-color: transparent;
-  color: var(--google-blue);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-full);
+.btn-action-secondary {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 13.5px;
   padding: 9px 20px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: all var(--transition-base);
+  box-shadow: var(--apple-shadow-sm);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.btn-google-outlined:hover {
-  background-color: var(--bg-surface-active);
-  border-color: var(--google-blue);
+.btn-action-secondary:hover {
+  background: #FFFFFF;
+  border-color: #C7C7CC;
+  transform: translateY(-0.5px);
 }
 
-/* Navigation Pill Chips */
-.nav-pill {
-  border-radius: var(--radius-full);
-  padding: 8px 18px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  border: 1px solid transparent;
-  background-color: transparent;
-  cursor: pointer;
-  transition: all var(--transition-base);
-  display: inline-flex;
-  align-items: center;
-}
-
-.nav-pill:hover {
-  background-color: #E8EAED;
-  color: var(--text-primary);
-}
-
-.nav-pill.active {
-  background-color: var(--bg-surface-accent);
-  color: var(--google-blue-dark);
-  font-weight: 700;
-  border-color: rgba(11, 87, 208, 0.15);
-}
-
-/* Google Store Card Containers */
-.google-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 24px;
-  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.05);
-}
-
-.google-card-sm {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 16px 20px;
+.btn-action-secondary:active {
+  transform: scale(0.98);
 }
 
 /* Laser scan animation */
-@keyframes googleLaser {
+@keyframes appleLaser {
   0% {
     top: 0%;
-    opacity: 0.8;
+    opacity: 0.9;
   }
   50% {
     top: 96%;
@@ -171,27 +192,55 @@ h1, h2, h3, h4, .font-google-sans {
   }
   100% {
     top: 0%;
-    opacity: 0.8;
+    opacity: 0.9;
   }
 }
 
 .animate-laser {
-  animation: googleLaser 2.2s ease-in-out infinite;
+  animation: appleLaser 2.2s ease-in-out infinite;
 }
 
-/* Custom table focus */
+/* Spatial Bounding Box Overlay for Document Canvas */
+.bbox-highlight {
+  position: absolute;
+  border: 2px solid var(--google-blue);
+  background: rgba(11, 87, 208, 0.15);
+  border-radius: 6px;
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bbox-highlight.active {
+  border-color: #188038;
+  background: rgba(24, 128, 56, 0.25);
+  box-shadow: 0 0 0 3px rgba(52, 168, 83, 0.3);
+  animation: pulseBbox 1.5s infinite;
+}
+
+@keyframes pulseBbox {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.01); }
+}
+
+/* Custom table inline edit styling */
 [contenteditable="true"]:focus {
   outline: 2px solid var(--google-blue);
-  background-color: #E8F0FE;
-  border-radius: 4px;
+  background: #E8F0FE;
+  border-radius: 6px;
 }
 
-/* Toast styling */
-.google-toast {
-  background-color: #191C1D;
+/* Apple Toast notification */
+.apple-toast {
+  background: rgba(29, 29, 31, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   color: #FFFFFF;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-pill);
   padding: 12px 24px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  font-size: 14px;
+  box-shadow: var(--apple-shadow-lg);
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
