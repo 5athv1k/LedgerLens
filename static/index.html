@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LedgerLens | Autonomous Multimodal Khata & Payment Risk Engine</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -119,6 +120,11 @@
               </div>
               <p class="mt-3 text-sm font-semibold text-slate-200">Drop ledger photo here or <span class="text-emerald-400 underline">browse</span></p>
               <p class="text-[11px] text-slate-500 mt-1">Supports JPG, PNG, WEBP &bull; Multilingual handwritten entries</p>
+              <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-center">
+                <a href="/static/samples/synthetic_test_ledger.jpg" download="synthetic_test_ledger.jpg" class="inline-flex items-center text-[11px] text-indigo-400 hover:text-indigo-300 font-medium transition" onclick="event.stopPropagation()">
+                  <i data-lucide="download" class="w-3.5 h-3.5 mr-1 text-emerald-400"></i> Download Synthetic Test Ledger JPG
+                </a>
+              </div>
             </div>
 
             <!-- Instant Judging Presets -->
@@ -130,6 +136,17 @@
                 <span class="text-[10px] text-slate-500">Zero-setup</span>
               </div>
               <div class="space-y-2">
+                <button data-sample="synthetic_test_ledger" class="sample-preset-btn w-full text-left p-2.5 rounded-lg border border-indigo-500/80 hover:border-emerald-400 bg-indigo-950/40 hover:bg-indigo-900/40 transition flex items-center justify-between group shadow-md shadow-indigo-950/50">
+                  <div class="flex items-center space-x-3">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <div>
+                      <div class="text-xs font-bold text-white group-hover:text-emerald-300">Shree Balaji Stores (Synthetic 10-Row HD Ledger)</div>
+                      <div class="text-[10px] text-indigo-300/80">Page 27 &bull; 10 transactions &bull; Kannada/Hindi/English &bull; Water smudge flag &bull; ₹8,300 Total</div>
+                    </div>
+                  </div>
+                  <span class="text-[11px] text-emerald-300 font-bold group-hover:translate-x-0.5 transition">Audit &rarr;</span>
+                </button>
+
                 <button data-sample="ledger_sample_kannada_english" class="sample-preset-btn w-full text-left p-2.5 rounded-lg border border-slate-800 hover:border-emerald-500/60 bg-slate-950/50 hover:bg-slate-800/60 transition flex items-center justify-between group">
                   <div class="flex items-center space-x-3">
                     <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
