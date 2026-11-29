@@ -493,7 +493,8 @@ def export_csv():
 
 # Static and Upload mounting
 settings.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-settings.STATIC_DIR.mkdir(parents=True, exist_ok=True)
+if not settings.STATIC_DIR.exists():
+    settings.STATIC_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=settings.UPLOAD_DIR), name="uploads")
 app.mount("/static", StaticFiles(directory=settings.STATIC_DIR), name="static")
 
