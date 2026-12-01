@@ -1,6 +1,6 @@
 <div align="center">
 
-# LedgerLens
+# LedgerLens 
 
 **Autonomous Multimodal Khata Digitization & Payment Risk Intelligence**
 
