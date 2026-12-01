@@ -12,7 +12,7 @@
 
 [Live App](https://ledgerlens-6jv2zagohq-el.a.run.app) · [Architecture](#architecture) · [Core Capabilities](#core-capabilities) · [Demo Walkthrough](#3-minute-demo-walkthrough) · [Quickstart](#local-quickstart) · [Deploy](#deploy-to-google-cloud-run)
 
-</div>
+</div> 
 
 ---
 
