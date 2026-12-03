@@ -71,11 +71,12 @@ class GeminiLedgerExtractor:
 
         candidate_models = self._build_model_chain(active_model)
         last_error: Optional[Exception] = None
+        max_attempts_per_model = 3
 
         for candidate in candidate_models:
-            for attempt in range(2):
+            for attempt in range(max_attempts_per_model):
                 try:
-                    logger.info(f"Invoking Gemini model: {candidate} (attempt {attempt + 1}) for ledger extraction...")
+                    logger.info(f"Invoking Gemini model: {candidate} (attempt {attempt + 1}/{max_attempts_per_model}) for ledger extraction...")
                     response = self.client.models.generate_content(
                         model=candidate,
                         contents=[pil_image, prompt],
@@ -96,10 +97,17 @@ class GeminiLedgerExtractor:
                 except Exception as err:
                     last_error = err
                     err_str = str(err).upper()
-                    is_transient = any(tok in err_str for tok in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED", "TIMEOUT"))
+                    if any(tok in err_str for tok in ("401", "UNAUTHENTICATED", "API_KEY_INVALID", "API KEY NOT VALID")):
+                        raise ValueError("Invalid Gemini API key. Please check GEMINI_API_KEY in your environment settings.") from err
+
+                    is_transient = any(
+                        tok in err_str
+                        for tok in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED", "TIMEOUT", "500", "INTERNAL")
+                    )
                     logger.warning(f"Model {candidate} attempt {attempt + 1} failed: {err}")
-                    if is_transient and attempt == 0:
-                        time.sleep(0.8)
+                    if is_transient and attempt < max_attempts_per_model - 1:
+                        delay = 1.0 * (2 ** attempt)
+                        time.sleep(delay)
                         continue
                     break
 

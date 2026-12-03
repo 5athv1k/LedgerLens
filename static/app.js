@@ -170,8 +170,15 @@ async function runExtraction(file, sampleId) {
     });
 
     if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.detail || 'Extraction failed');
+      let detail = `Extraction failed (HTTP ${res.status})`;
+      const rawText = await res.text();
+      try {
+        const err = JSON.parse(rawText);
+        if (err && err.detail) detail = err.detail;
+      } catch (_) {
+        if (rawText) detail = rawText.slice(0, 200);
+      }
+      throw new Error(detail);
     }
 
     const data = await res.json();
@@ -202,15 +209,43 @@ async function runExtraction(file, sampleId) {
     laser.classList.add('hidden');
     statusPill.textContent = 'Extraction Error';
     statusPill.className = 'text-xs px-3 py-1 rounded-full bg-[#FCE8E6] text-[#D93025] font-bold';
+    const friendlyMsg = formatFriendlyExtractionError(err.message);
     streamContainer.innerHTML = `
-      <div class="p-4 rounded-[16px] bg-[#FCE8E6] border border-[#D93025]/40 text-xs text-[#D93025]">
-        <strong>Extraction Error:</strong> ${err.message}
+      <div class="p-4 rounded-[16px] bg-[#FCE8E6] border border-[#D93025]/40 text-xs text-[#D93025] space-y-3">
+        <div>
+          <strong>Unable to Extract Ledger:</strong> ${friendlyMsg}
+        </div>
+        <button id="btn-retry-scan" type="button" class="px-3.5 py-1.5 rounded-full bg-[#D93025] text-white text-xs font-semibold hover:bg-[#B3261E] transition cursor-pointer">
+          Retry Extraction
+        </button>
       </div>
     `;
-    showToast(err.message, 'error');
+    const retryBtn = document.getElementById('btn-retry-scan');
+    if (retryBtn) {
+      retryBtn.addEventListener('click', () => runExtraction(file, sampleId));
+    }
+    showToast(friendlyMsg, 'error');
   } finally {
     processBtn.disabled = false;
   }
+}
+
+function formatFriendlyExtractionError(rawMessage) {
+  const msg = String(rawMessage || 'Extraction failed.');
+  const upper = msg.toUpperCase();
+  if (upper.includes('503') || upper.includes('UNAVAILABLE')) {
+    return 'Gemini AI is temporarily busy due to high demand. Automatic retries and fallback models were attempted—please click Retry Extraction in a few seconds.';
+  }
+  if (upper.includes('429') || upper.includes('RESOURCE_EXHAUSTED')) {
+    return 'Gemini API rate limit reached. Please wait a moment and click Retry Extraction.';
+  }
+  if (upper.includes('401') || upper.includes('UNAUTHENTICATED') || upper.includes('API KEY')) {
+    return 'Gemini API key is missing or invalid. Please verify GEMINI_API_KEY in your deployment environment variables.';
+  }
+  if (upper.includes('404') || upper.includes('NOT FOUND')) {
+    return 'Selected sample ledger image or Gemini model was not found.';
+  }
+  return msg;
 }
 
 function renderExtractionStream(data) {
