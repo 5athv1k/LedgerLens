@@ -4,6 +4,7 @@ let currentAgingChart = null;
 let currentSelectedLanguage = 'English';
 let currentSelectedTone = 'Polite & Friendly';
 let allCustomersCache = [];
+let activeScanController = null;
 
 document.addEventListener('DOMContentLoaded', () => {
   initTabs();
@@ -97,8 +98,6 @@ function initScanControls() {
     };
     reader.readAsDataURL(file);
   }
-
-let activeScanController = null;
 
   // Sample Presets
   const presetButtons = document.querySelectorAll('.sample-preset-btn');
