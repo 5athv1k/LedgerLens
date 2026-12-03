@@ -1,8 +1,9 @@
 import os
 import io
 import json
+import time
 import logging
-from typing import Optional, Union
+from typing import Optional, List
 from PIL import Image
 from google import genai
 from google.genai import types
@@ -68,31 +69,15 @@ class GeminiLedgerExtractor:
             "Flag any digit or name that has ambiguous handwriting or smudges."
         )
 
-        try:
-            logger.info(f"Invoking Gemini model: {active_model} for ledger extraction...")
-            response = self.client.models.generate_content(
-                model=active_model,
-                contents=[pil_image, prompt],
-                config=types.GenerateContentConfig(
-                    system_instruction=SYSTEM_PROMPT,
-                    response_mime_type="application/json",
-                    response_schema=LedgerExtractionResult,
-                    temperature=0.1,  # Low temperature for deterministic accounting extraction
-                )
-            )
+        candidate_models = self._build_model_chain(active_model)
+        last_error: Optional[Exception] = None
 
-            if not response.text:
-                raise ValueError("Empty response received from Gemini API.")
-
-            data = json.loads(response.text)
-            return LedgerExtractionResult(**data)
-
-        except Exception as primary_error:
-            logger.warning(f"Primary model {active_model} failed: {primary_error}. Attempting fallback...")
-            if active_model != settings.FALLBACK_MODEL:
+        for candidate in candidate_models:
+            for attempt in range(2):
                 try:
-                    fallback_response = self.client.models.generate_content(
-                        model=settings.FALLBACK_MODEL,
+                    logger.info(f"Invoking Gemini model: {candidate} (attempt {attempt + 1}) for ledger extraction...")
+                    response = self.client.models.generate_content(
+                        model=candidate,
                         contents=[pil_image, prompt],
                         config=types.GenerateContentConfig(
                             system_instruction=SYSTEM_PROMPT,
@@ -101,11 +86,43 @@ class GeminiLedgerExtractor:
                             temperature=0.1,
                         )
                     )
-                    data = json.loads(fallback_response.text)
+
+                    if not response.text:
+                        raise ValueError("Empty response received from Gemini API.")
+
+                    data = json.loads(response.text)
                     return LedgerExtractionResult(**data)
-                except Exception as fallback_error:
-                    logger.error(f"Fallback model also failed: {fallback_error}")
-                    raise fallback_error
-            raise primary_error
+
+                except Exception as err:
+                    last_error = err
+                    err_str = str(err).upper()
+                    is_transient = any(tok in err_str for tok in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED", "TIMEOUT"))
+                    logger.warning(f"Model {candidate} attempt {attempt + 1} failed: {err}")
+                    if is_transient and attempt == 0:
+                        time.sleep(0.8)
+                        continue
+                    break
+
+        raise last_error or RuntimeError("All Gemini models failed during extraction.")
+
+    @staticmethod
+    def _build_model_chain(primary: str) -> List[str]:
+        """Return deduplicated ordered fallback chain of Gemini multimodal models."""
+        candidates = [
+            primary,
+            settings.FALLBACK_MODEL,
+            "gemini-2.5-flash",
+            "gemini-2.5-pro",
+            "gemini-2.0-flash",
+            "gemini-3.8-flash",
+            "gemini-3.5-flash",
+        ]
+        seen = set()
+        ordered: List[str] = []
+        for m in candidates:
+            if m and m not in seen:
+                seen.add(m)
+                ordered.append(m)
+        return ordered
 
 extractor = GeminiLedgerExtractor()

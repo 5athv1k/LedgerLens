@@ -412,27 +412,27 @@ def chat_copilot(req: ChatRequest):
     if not user_query:
         raise HTTPException(status_code=400, detail="Message cannot be empty")
 
-    # If Gemini client is available, invoke Gemini 3.8 Flash
+    # If Gemini client is available, try ordered model fallback chain
     if extractor.client:
-        try:
-            # Build conversation context
-            conversation_text = ""
-            for msg in (req.history or [])[-4:]:
-                conversation_text += f"{msg.role.upper()}: {msg.content}\n"
-            conversation_text += f"USER: {user_query}\nASSISTANT:"
+        conversation_text = ""
+        for msg in (req.history or [])[-4:]:
+            conversation_text += f"{msg.role.upper()}: {msg.content}\n"
+        conversation_text += f"USER: {user_query}\nASSISTANT:"
 
-            response = extractor.client.models.generate_content(
-                model=settings.PRIMARY_MODEL,
-                contents=conversation_text,
-                config=types.GenerateContentConfig(
-                    system_instruction=CHATBOT_SYSTEM_PROMPT,
-                    temperature=0.3,
+        for candidate in extractor._build_model_chain(settings.PRIMARY_MODEL):
+            try:
+                response = extractor.client.models.generate_content(
+                    model=candidate,
+                    contents=conversation_text,
+                    config=types.GenerateContentConfig(
+                        system_instruction=CHATBOT_SYSTEM_PROMPT,
+                        temperature=0.3,
+                    )
                 )
-            )
-            if response.text:
-                return {"reply": response.text.strip()}
-        except Exception as e:
-            pass
+                if response.text:
+                    return {"reply": response.text.strip()}
+            except Exception:
+                continue
 
     # High-quality deterministic fallback response if offline
     q_lower = user_query.lower()
