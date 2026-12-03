@@ -71,10 +71,15 @@ class GeminiLedgerExtractor:
 
         candidate_models = self._build_model_chain(active_model)
         last_error: Optional[Exception] = None
-        max_attempts_per_model = 3
+        max_attempts_per_model = 2
+        deadline = time.monotonic() + 22.0  # Stay safely within serverless request timeouts
 
         for candidate in candidate_models:
+            if time.monotonic() > deadline:
+                break
             for attempt in range(max_attempts_per_model):
+                if time.monotonic() > deadline:
+                    break
                 try:
                     logger.info(f"Invoking Gemini model: {candidate} (attempt {attempt + 1}/{max_attempts_per_model}) for ledger extraction...")
                     response = self.client.models.generate_content(
@@ -106,9 +111,10 @@ class GeminiLedgerExtractor:
                     )
                     logger.warning(f"Model {candidate} attempt {attempt + 1} failed: {err}")
                     if is_transient and attempt < max_attempts_per_model - 1:
-                        delay = 1.0 * (2 ** attempt)
-                        time.sleep(delay)
-                        continue
+                        delay = 0.5 * (2 ** attempt)
+                        if time.monotonic() + delay < deadline:
+                            time.sleep(delay)
+                            continue
                     break
 
         raise last_error or RuntimeError("All Gemini models failed during extraction.")
@@ -120,7 +126,7 @@ class GeminiLedgerExtractor:
             primary,
             settings.FALLBACK_MODEL,
             "gemini-2.5-flash",
-            "gemini-2.5-pro",
+            "gemini-2.5-flash-lite",
             "gemini-2.0-flash",
             "gemini-3.8-flash",
             "gemini-3.5-flash",

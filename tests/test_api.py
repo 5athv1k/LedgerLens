@@ -128,6 +128,6 @@ def test_gemini_exponential_backoff_and_fallback(monkeypatch):
 
     res = svc.extract_from_image(img_bytes, model_name="gemini-2.5-flash")
     assert res.shop_name == "Fallback Ok"
-    assert calls[:3] == ["gemini-2.5-flash", "gemini-2.5-flash", "gemini-2.5-flash"]
-    assert calls[3] == "gemini-2.0-flash"
-    assert sleeps == [1.0, 2.0]
+    assert calls[:2] == ["gemini-2.5-flash", "gemini-2.5-flash"]
+    assert calls[2] == "gemini-2.0-flash"
+    assert sleeps == [0.5]

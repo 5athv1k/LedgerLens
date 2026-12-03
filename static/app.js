@@ -98,13 +98,25 @@ function initScanControls() {
     reader.readAsDataURL(file);
   }
 
+let activeScanController = null;
+
   // Sample Presets
-  document.querySelectorAll('.sample-preset-btn').forEach(btn => {
+  const presetButtons = document.querySelectorAll('.sample-preset-btn');
+  presetButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       const sampleId = btn.getAttribute('data-sample');
       selectedSampleId = sampleId;
       selectedFile = null;
-      fileLabel.textContent = `Preset: ${sampleId}`;
+
+      presetButtons.forEach(b => {
+        b.classList.remove('border-[#0B57D0]', 'bg-[#E8F0FE]/80', 'shadow-sm');
+        b.classList.add('border-[#E5E5EA]', 'bg-white');
+      });
+      btn.classList.remove('border-[#E5E5EA]', 'bg-white');
+      btn.classList.add('border-[#0B57D0]', 'bg-[#E8F0FE]/80', 'shadow-sm');
+
+      const titleEl = btn.querySelector('.text-xs');
+      fileLabel.textContent = titleEl ? titleEl.textContent.trim() : `Preset: ${sampleId}`;
       processBtn.disabled = false;
 
       showPreviewImage(`/static/samples/${sampleId}.jpg`);
@@ -142,8 +154,14 @@ async function runExtraction(file, sampleId) {
   const jumpBox = document.getElementById('jump-to-audit-box');
   const processBtn = document.getElementById('btn-process-scan');
 
+  if (activeScanController) {
+    activeScanController.abort();
+  }
+  activeScanController = new AbortController();
+  const signal = activeScanController.signal;
+
   laser.classList.remove('hidden');
-  statusPill.textContent = 'Gemini 3.8 Multimodal Reasoning...';
+  statusPill.textContent = 'Gemini Multimodal Reasoning...';
   statusPill.className = 'text-xs px-3 py-1 rounded-full bg-[#E8F0FE] text-[#0842A0] font-semibold border border-[#D3E3FD] animate-pulse';
   processBtn.disabled = true;
 
@@ -166,7 +184,8 @@ async function runExtraction(file, sampleId) {
   try {
     const res = await fetch('/api/scan', {
       method: 'POST',
-      body: formData
+      body: formData,
+      signal
     });
 
     if (!res.ok) {
@@ -206,6 +225,7 @@ async function runExtraction(file, sampleId) {
 
     showToast('Ledger extracted and verified by Python engine!');
   } catch (err) {
+    if (err.name === 'AbortError') return;
     laser.classList.add('hidden');
     statusPill.textContent = 'Extraction Error';
     statusPill.className = 'text-xs px-3 py-1 rounded-full bg-[#FCE8E6] text-[#D93025] font-bold';
